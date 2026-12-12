@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JANJUA CRYPTO SIGNAL PRO</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:#f2f5f8;color:#17202a;font-family:Arial,sans-serif}
@@ -45,13 +46,12 @@ th{background:#edf3f9}
 .trend-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .trend-card{background:#f0f7f1;border:1px solid #d7eadb}
 .trend-card strong{font-size:17px}
-
-/* Dropdown Top 20 visual separation */
 #pair optgroup{font-weight:bold}
 #pair option{font-weight:normal;padding:5px}
 @media(max-width:480px){.trend-boxes{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -157,7 +157,40 @@ th{background:#edf3f9}
 </div>
 </div>
 
-<!-- RSI اور EMA اندرونی حساب کے لیے موجود ہیں، سامنے ظاہر نہیں کیے جاتے۔ -->
+<!-- نیا فیصدی رجحان خانہ -->
+<div class="card" style="background:#f8fbff;border:1px solid #d5e3f2;margin-top:14px">
+<h2>اگلی کینڈل کا متوقع رجحان</h2>
+
+<div class="stats">
+
+<div class="stat" style="background:#e8f7ed">
+<small>UP — اوپر جانے کا امکان</small>
+<strong id="probUp" style="color:#16834a">—%</strong>
+</div>
+
+<div class="stat" style="background:#fff0f0">
+<small>DOWN — نیچے جانے کا امکان</small>
+<strong id="probDown" style="color:#b83232">—%</strong>
+</div>
+
+<div class="stat" style="background:#fff8e6">
+<small>SIDEWAYS — سائیڈ وے امکان</small>
+<strong id="probSide" style="color:#b07800">—%</strong>
+</div>
+
+</div>
+
+<div class="status" id="nextCandleTrend">
+رجحان کا حساب ہو رہا ہے…
+</div>
+
+<p class="note">
+یہ فیصد EMA، RSI اور قیمت کے رجحان سے تیار کردہ تخمینہ ہے۔
+یہ یقینی پیش گوئی یا حقیقی تصدیق شدہ احتمال نہیں۔
+</p>
+</div>
+
+<!-- RSI اور EMA اندرونی حساب کے لیے موجود ہیں -->
 
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div>
 
@@ -252,6 +285,7 @@ th{background:#edf3f9}
 
 <script>
 const $=id=>document.getElementById(id);
+
 const fmt=(n,d=4)=>Number(n||0).toLocaleString('en-US',{
  minimumFractionDigits:d,
  maximumFractionDigits:d
@@ -263,14 +297,6 @@ let ledger=JSON.parse(localStorage.getItem('janjuaCryptoLedger')||'[]');
 const intervals=[
 '5m','10m','15m','30m','1h','2h','4h','6h','8h','12h','1d'
 ];
-
-/*
-  Binance Pair Dropdown:
-  1) Top 20 gainers in the last 24 hours at the top.
-  2) Remaining USDT Spot pairs below.
-  3) No percentages or volume displayed in the dropdown.
-  4) Entire list refreshes every 60 seconds.
-*/
 
 async function loadPairs(){
  try{
@@ -299,12 +325,6 @@ async function loadPairs(){
    .map(t=>[t.symbol,t])
   );
 
-  /*
-    Top 20:
-    Highest 24-hour price change percentage first.
-    This percentage is used internally only and is not displayed.
-  */
-
   const top20=validSymbols
    .map(s=>{
     const ticker=tickerMap.get(s.symbol);
@@ -318,10 +338,6 @@ async function loadPairs(){
    .slice(0,20);
 
   const topSymbols=new Set(top20.map(s=>s.symbol));
-
-  /*
-    Remaining pairs alphabetically by base asset.
-  */
 
   const remaining=validSymbols
    .filter(s=>!topSymbols.has(s.symbol))
@@ -431,6 +447,76 @@ function trendLookback(interval){
  return `${total} منٹ`;
 }
 
+/* نیا فنکشن: UP / DOWN / SIDEWAYS فیصدی اندازہ */
+
+function calculateCandleProbability(e9,e21,rv,trendChange,closes){
+
+ let upScore=0;
+ let downScore=0;
+ let sideScore=0;
+
+ // EMA رجحان
+ if(e9>e21){
+  upScore+=3;
+ }else if(e9<e21){
+  downScore+=3;
+ }else{
+  sideScore+=3;
+ }
+
+ // RSI رجحان
+ if(rv>=55&&rv<70){
+  upScore+=2;
+ }else if(rv>30&&rv<=45){
+  downScore+=2;
+ }else if(rv>=45&&rv<=55){
+  sideScore+=2;
+ }
+
+ // قیمت کا پچھلا رجحان
+ if(trendChange>0.05){
+  upScore+=2;
+ }else if(trendChange< -0.05){
+  downScore+=2;
+ }else{
+  sideScore+=2;
+ }
+
+ // آخری دو قیمتوں کی حرکت
+ const last=closes[closes.length-1];
+ const previous=closes[closes.length-2];
+
+ if(last>previous){
+  upScore+=1;
+ }else if(last<previous){
+  downScore+=1;
+ }else{
+  sideScore+=1;
+ }
+
+ const total=upScore+downScore+sideScore;
+
+ let up=Math.round((upScore/total)*100);
+ let down=Math.round((downScore/total)*100);
+ let side=100-up-down;
+
+ $('probUp').textContent=up+'%';
+ $('probDown').textContent=down+'%';
+ $('probSide').textContent=side+'%';
+
+ let trendText='SIDEWAYS — سائیڈ وے رجحان';
+
+ if(up>down&&up>side){
+  trendText='UP — اوپر جانے کا رجحان زیادہ';
+ }
+ else if(down>up&&down>side){
+  trendText='DOWN — نیچے جانے کا رجحان زیادہ';
+ }
+
+ $('nextCandleTrend').textContent=
+ trendText+' | اندازاً '+Math.max(up,down,side)+'%';
+}
+
 async function loadSignal(){
  const symbol=$('pair').value;
  const interval=$('interval').value;
@@ -490,6 +576,15 @@ async function loadSignal(){
   const e9=ema(closes.slice(-40),9);
   const e21=ema(closes.slice(-60),21);
   const rv=rsi(closes,14);
+
+  // نئی فیصدی پیش گوئی
+  calculateCandleProbability(
+   e9,
+   e21,
+   rv,
+   trendChange,
+   closes
+  );
 
   let sig='NO TRADE',cls='neutral';
 
@@ -621,7 +716,6 @@ function renderPortfolio(){
   value+=v;
   unreal+=p;
 
-  // Approximate realized profit based on average purchase cost.
   real+=sellProceeds-sells.reduce((s,t)=>s+t.qty*avg,0);
 
   rows+=`<tr>
@@ -660,11 +754,6 @@ function renderPortfolio(){
   '<tr><td colspan="8">ابھی کوئی ریکارڈ نہیں</td></tr>';
 }
 
-/*
-  Refresh both the dropdown Top 20 and selected pair data.
-  Every 60 seconds.
-*/
-
 async function refreshAll(){
  await loadPairs();
  await loadSignal();
@@ -690,5 +779,6 @@ refreshAll();
 
 autoTimer=setInterval(refreshAll,60000);
 </script>
+
 </body>
 </html>
