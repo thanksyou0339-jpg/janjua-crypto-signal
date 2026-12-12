@@ -23,6 +23,10 @@ button.secondary{background:#596b7c}button.buy{background:#16834a}button.sell{ba
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{padding:9px;border-bottom:1px solid #e5eaf0;text-align:center}th{background:#edf3f9}
 .tablewrap{overflow-x:auto}.note{font-size:12px;color:#647384;line-height:1.6}
 #refreshStatus{font-size:12px;color:#647384;text-align:center;margin-top:7px}
+.trend-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.trend-card{background:#f0f7f1;border:1px solid #d7eadb}
+.trend-card strong{font-size:17px}
+@media(max-width:480px){.trend-boxes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -34,7 +38,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{p
 <div class="grid">
 <div><label for="pair">کرپٹو پیئر منتخب کریں</label><select id="pair"><option value="BTCUSDT">BTC/USDT</option></select></div>
 <div><label for="interval">ٹائم فریم</label><select id="interval">
-<option value="5m">5 منٹ</option><option value="15m">15 منٹ</option><option value="30m">30 منٹ</option>
+<option value="5m">5 منٹ</option><option value="10m">10 منٹ</option><option value="15m">15 منٹ</option><option value="30m">30 منٹ</option>
 <option value="1h">1 گھنٹہ</option><option value="2h">2 گھنٹے</option><option value="4h">4 گھنٹے</option>
 <option value="6h">6 گھنٹے</option><option value="8h">8 گھنٹے</option><option value="12h">12 گھنٹے</option><option value="1d">1 دن</option>
 </select></div>
@@ -58,9 +62,13 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{p
 <div class="stat level-stop"><small>Stop Loss (اسٹاپ لاس)</small><strong id="sl">—</strong></div>
 <div class="stat level-take"><small>Take Profit (منافع کی حد)</small><strong id="tp">—</strong></div>
 </div>
+<div class="trend-boxes">
+<div class="stat trend-card"><small>پچھلے وقت کا رجحان (Trend)</small><strong id="trendDirection">—</strong></div>
+<div class="stat trend-card"><small>رجحان کا دورانیہ</small><strong id="trendPeriod">—</strong></div>
+</div>
 <!-- RSI اور EMA سگنل کے اندرونی حساب کے لیے برقرار ہیں؛ صارف کو ظاہر نہیں کیے جاتے۔ -->
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div>
-<p class="note">چارٹ اور کینڈل اسٹک شامل نہیں ہیں۔ صرف منتخب پیئر کی قیمت اور سگنل دکھایا جاتا ہے۔ سگنل تکنیکی اشاروں پر مبنی ہے، مالی منافع کی ضمانت نہیں۔</p>
+<p class="note">چارٹ اور کینڈل اسٹک شامل نہیں ہیں۔ صرف منتخب پیئر کی قیمت، سگنل اور پچھلے دورانیے کا UP/DOWN TREND دکھایا جاتا ہے۔ سگنل تکنیکی اشاروں پر مبنی ہے، مالی منافع کی ضمانت نہیں۔</p>
 </div>
 
 <div class="card">
@@ -102,7 +110,7 @@ const $=id=>document.getElementById(id);
 const fmt=(n,d=4)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 let prices={}, currentPrice=0, autoTimer=null;
 let ledger=JSON.parse(localStorage.getItem('janjuaCryptoLedger')||'[]');
-const intervals=['5m','15m','30m','1h','2h','4h','6h','8h','12h','1d'];
+const intervals=['5m','10m','15m','30m','1h','2h','4h','6h','8h','12h','1d'];
 
 async function loadPairs(){
  try{
@@ -134,6 +142,15 @@ function rsi(values,period=14){
  if(losses===0)return 100;
  const rs=(gains/period)/(losses/period);return 100-(100/(1+rs));
 }
+function trendLookback(interval){
+ const barsByInterval={'5m':2,'10m':3,'15m':2,'30m':2,'1h':2,'2h':2,'4h':2,'6h':2,'8h':2,'12h':2,'1d':2};
+ const bars=barsByInterval[interval]||2;
+ const minutes={'5m':5,'10m':10,'15m':15,'30m':30,'1h':60,'2h':120,'4h':240,'6h':360,'8h':480,'12h':720,'1d':1440}[interval]||5;
+ const total=bars*minutes;
+ if(total%1440===0)return `${total/1440} دن`;
+ if(total%60===0)return `${total/60} گھنٹے`;
+ return `${total} منٹ`;
+}
 async function loadSignal(){
  const symbol=$('pair').value, interval=$('interval').value, rate=Number($('pkrRate').value)||0;
  $('symbolText').textContent=symbol.replace('USDT','/USDT');
@@ -145,6 +162,16 @@ async function loadSignal(){
   ]);
   currentPrice=Number(ticker.price);prices[symbol]=currentPrice;
   const closes=klines.map(k=>Number(k[4]));
+  const barsByInterval={'5m':2,'10m':3,'15m':2,'30m':2,'1h':2,'2h':2,'4h':2,'6h':2,'8h':2,'12h':2,'1d':2};
+  const lookbackBars=barsByInterval[interval]||2;
+  const historicalClose=closes[Math.max(0,closes.length-1-lookbackBars)];
+  const trendChange=historicalClose?((closes[closes.length-1]-historicalClose)/historicalClose)*100:0;
+  let trendLabel='سائیڈ وے / واضح رجحان نہیں',trendClass='neutral';
+  if(trendChange>0.05){trendLabel='UP TREND — اوپر کی طرف';trendClass='buytext'}
+  else if(trendChange< -0.05){trendLabel='DOWN TREND — نیچے کی طرف';trendClass='selltext'}
+  $('trendDirection').textContent=trendLabel;
+  $('trendDirection').className=trendClass;
+  $('trendPeriod').textContent=`پچھلے ${trendLookback(interval)} • ${trendChange>=0?'+':''}${trendChange.toFixed(2)}%`;
   const e9=ema(closes.slice(-40),9),e21=ema(closes.slice(-60),21),rv=rsi(closes,14);
   let sig='NO TRADE',cls='neutral';
   if(e9>e21&&rv>=50&&rv<70){sig='BUY';cls='buytext'}
