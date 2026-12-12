@@ -3,94 +3,43 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JANJUA CRYPTO SIGNAL PRO</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:12px;
- background:#08111f;color:#f1f5f9;
- font-family:Arial,sans-serif
-}
+body{margin:0;background:#08111f;color:#f1f5f9;font-family:Arial;padding:12px}
 .container{max-width:1100px;margin:auto}
-header{
- background:linear-gradient(135deg,#142b48,#102033);
- border:1px solid #263e5c;border-radius:15px;
- padding:20px;text-align:center;margin-bottom:15px
-}
-h1{color:#35d0ff;margin:0 0 8px;font-size:25px}
-.subtitle{color:#a9bed6;font-size:13px}
-.card{
- background:#111e30;border:1px solid #263a53;
- border-radius:13px;padding:15px;margin-bottom:15px
-}
-h2{color:#35d0ff;font-size:19px;margin:0 0 15px}
-h3{margin:0 0 12px;color:#facc15}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
- gap:12px
-}
-label{display:block;color:#cbd5e1;font-size:13px;margin-bottom:6px}
-input,select{
- width:100%;padding:11px;border-radius:8px;
- background:#071321;border:1px solid #334b68;
- color:white;font-size:15px;outline:none
-}
-input:focus,select:focus{border-color:#35d0ff}
-button{
- border:none;border-radius:8px;padding:12px 16px;
- cursor:pointer;font-weight:bold;font-size:14px
-}
-.primary{background:#06b6d4;color:#00131b}
-.secondary{background:#263b55;color:white}
-.danger{background:#dc2626;color:white}
-.success{background:#16a34a;color:white}
-button:hover{opacity:.88}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.stats{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:10px;margin-bottom:15px
-}
-.stat{
- background:#111e30;border:1px solid #263a53;
- padding:14px;border-radius:12px
-}
-.stat small{display:block;color:#94a3b8;margin-bottom:8px}
-.stat strong{font-size:19px;word-break:break-word}
-.green{color:#22c55e!important}
-.red{color:#f87171!important}
-.yellow{color:#facc15!important}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{
- padding:11px 9px;border-bottom:1px solid #263a53;
- text-align:center;font-size:13px
-}
-th{background:#172941;color:#35d0ff}
-td{color:#e2e8f0}
-.coin-card{border:1px solid #2b4562;border-radius:12px;margin-bottom:15px;overflow:hidden}
-.coin-head{
- padding:13px;background:#172941;display:flex;
- justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
-}
-.coin-head strong{font-size:17px;color:#35d0ff}
-.coin-head span{font-size:12px;color:#cbd5e1}
-.coin-body{padding:12px}
-.empty{text-align:center;color:#94a3b8;padding:25px}
-.notice{
- background:#182b41;border-right:4px solid #facc15;
- padding:12px;border-radius:8px;font-size:13px;
- color:#dbeafe;line-height:1.8;margin-bottom:15px
-}
-.footer{text-align:center;color:#64748b;font-size:12px;padding:15px}
-#status{font-size:13px;color:#94a3b8;margin-top:10px}
-@media(max-width:500px){
- body{padding:7px}
- h1{font-size:21px}
- .card{padding:11px}
- .stat strong{font-size:16px}
-}
+header,.panel,.card{background:#142237;border:1px solid #2b405b;border-radius:15px;padding:15px;margin-bottom:12px}
+header{text-align:center;background:linear-gradient(135deg,#10253d,#172238)}
+h1{color:#00e5a0;font-size:22px;margin:5px}
+h2{font-size:18px}
+.sub{color:#aabbd0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#0b1728;padding:12px;border-radius:10px;text-align:center}
+.stat b{display:block;color:#00e5a0;font-size:20px;margin:6px}
+label{display:block;color:#aabbd0;font-size:12px;margin:9px 0 5px}
+input,select,button{width:100%;padding:11px;border-radius:8px;border:1px solid #334b68;background:#0b1728;color:white;font-size:14px}
+button{background:#00c98b;color:#002316;font-weight:bold;cursor:pointer;margin-top:8px}
+button.secondary{background:#253952;color:white}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #293b53;font-size:13px}
+.row b{direction:ltr;text-align:left}
+.green{color:#00e5a0}
+.red{color:#ff6477}
+.yellow{color:#ffd166}
+.signal{padding:11px;text-align:center;border-radius:8px;font-weight:bold;margin:10px 0}
+.buy{background:#063b2c;color:#00f5a0}
+.sell{background:#491a24;color:#ff6b81}
+.no{background:#28364b;color:#cbd5e1}
+.note{font-size:11px;color:#9eb1c9;line-height:1.8;margin-top:10px}
+.title{color:#00e5a0;margin:18px 3px 10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 5px;text-align:right;border-bottom:1px solid #293b53}
+th{color:#00e5a0}
+.tablewrap{overflow-x:auto}
+footer{text-align:center;color:#8498b3;font-size:12px;padding:20px}
+@media(max-width:450px){h1{font-size:19px}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 
@@ -98,427 +47,572 @@ td{color:#e2e8f0}
 <div class="container">
 
 <header>
- <h1>JANJUA CRYPTO SIGNAL PRO</h1>
- <div class="subtitle">Crypto Portfolio • Pakistani Rupees • Profit & Loss</div>
- <div id="status">مارکیٹ کی قیمتیں لوڈ ہو رہی ہیں...</div>
+<h1>JANJUA CRYPTO SIGNAL PRO</h1>
+<div class="sub">مفت Binance Crypto Trading Signal System</div>
+<div class="sub">LIVE MARKET • PORTFOLIO • PROFIT & LOSS</div>
 </header>
 
+<div class="panel">
+<h2 class="title">💰 میرا کرپٹو پورٹ فولیو</h2>
+
 <div class="stats">
- <div class="stat">
-  <small>کل انویسٹمنٹ (PKR)</small>
-  <strong id="totalInvest">Rs. 0</strong>
- </div>
- <div class="stat">
-  <small>موجودہ ویلیو (PKR)</small>
-  <strong id="totalValue">Rs. 0</strong>
- </div>
- <div class="stat">
-  <small>کل نفع / نقصان (PKR)</small>
-  <strong id="totalPL">Rs. 0</strong>
- </div>
- <div class="stat">
-  <small>کل نفع / نقصان (%)</small>
-  <strong id="totalPLPercent">0%</strong>
- </div>
+<div class="stat">
+<span class="sub">کل مالیت (USDT)</span>
+<b id="totalUSD">$0.00</b>
+</div>
+<div class="stat">
+<span class="sub">پاکستانی روپے (PKR)</span>
+<b id="totalPKR">₨ 0</b>
+</div>
+<div class="stat">
+<span class="sub">خالص منافع (USDT)</span>
+<b id="profitUSD">$0.00</b>
+</div>
+<div class="stat">
+<span class="sub">خالص منافع (PKR)</span>
+<b id="profitPKR">₨ 0</b>
+</div>
 </div>
 
-<div class="card">
- <h2>➕ نئی کرپٹو انویسٹمنٹ درج کریں</h2>
+<label>USDT / پاکستانی روپے کا ریٹ</label>
+<input id="pkrRate" type="number" value="280" min="1" step="0.01">
 
- <div class="notice">
-  اپنی انویسٹمنٹ پاکستانی روپوں میں درج کریں۔ سسٹم منتخب کوائن کی مقدار خود نکالے گا۔
-  خریداری کی اصل قیمت درج کریں تاکہ منافع یا نقصان کا حساب درست ہو۔
- </div>
+<label>Binance Spot کمیشن فی ٹریڈ (%)</label>
+<input id="fee" type="number" value="0.1" min="0" step="0.01">
 
- <div class="grid">
-  <div>
-   <label>کرپٹو کوائن منتخب کریں</label>
-   <select id="coin">
-    <option value="BTC">BTC - Bitcoin</option>
-    <option value="ETH">ETH - Ethereum</option>
-    <option value="BNB">BNB - Binance Coin</option>
-    <option value="SOL">SOL - Solana</option>
-    <option value="XRP">XRP - Ripple</option>
-    <option value="DOGE">DOGE - Dogecoin</option>
-    <option value="ADA">ADA - Cardano</option>
-    <option value="TRX">TRX - Tron</option>
-    <option value="AVAX">AVAX - Avalanche</option>
-    <option value="LINK">LINK - Chainlink</option>
-    <option value="DOT">DOT - Polkadot</option>
-    <option value="LTC">LTC - Litecoin</option>
-    <option value="BCH">BCH - Bitcoin Cash</option>
-    <option value="TON">TON - Toncoin</option>
-    <option value="SHIB">SHIB - Shiba Inu</option>
-   </select>
-  </div>
-
-  <div>
-   <label>ٹریڈنگ پیئر منتخب کریں</label>
-   <select id="quote">
-    <option value="USDT">USDT Pair</option>
-    <option value="BTC">BTC Pair</option>
-   </select>
-  </div>
-
-  <div>
-   <label>انویسٹمنٹ پاکستانی روپے (PKR)</label>
-   <input id="investPKR" type="number" min="1" placeholder="مثلاً 50000">
-  </div>
-
-  <div>
-   <label>خریداری کی اصل قیمت (Selected Pair)</label>
-   <input id="entryPrice" type="number" min="0" step="any" placeholder="خریداری کی قیمت درج کریں">
-  </div>
-
-  <div>
-   <label>ٹریڈنگ کمیشن (%)</label>
-   <input id="fee" type="number" min="0" step="any" value="0.1">
-  </div>
-
-  <div>
-   <label>USD/USDT کا پاکستانی ریٹ</label>
-   <input id="pkrRate" type="number" min="1" step="any" value="280">
-  </div>
- </div>
-
- <div class="actions">
-  <button class="primary" onclick="saveInvestment()">💾 انویسٹمنٹ محفوظ کریں</button>
-  <button class="secondary" onclick="setCurrentPrice()">📈 موجودہ قیمت درج کریں</button>
-  <button class="secondary" onclick="refreshPrices()">🔄 قیمتیں ریفریش کریں</button>
- </div>
-
- <div id="formMessage"></div>
+<button onclick="saveSettings()">ریٹ اور کمیشن محفوظ کریں</button>
 </div>
 
-<div class="card">
- <h2>📊 میری کرپٹو انویسٹمنٹس — الگ الگ ٹیبل</h2>
- <div id="portfolio">
-  <div class="empty">ابھی کوئی انویسٹمنٹ درج نہیں کی گئی۔</div>
- </div>
+<div class="panel">
+<h2 class="title">📦 میری کرپٹو مقدار درج کریں</h2>
+
+<label>کرپٹو منتخب کریں</label>
+<select id="coin"></select>
+
+<label>میرے پاس کتنے Coins ہیں؟</label>
+<input id="quantity" type="number" placeholder="مثلاً 0.005" min="0" step="any">
+
+<label>میری اوسط خریداری قیمت (USDT)</label>
+<input id="buyPrice" type="number" placeholder="مثلاً 90000" min="0" step="any">
+
+<button onclick="saveHolding()">کرپٹو بیلنس محفوظ کریں</button>
+<button class="secondary" onclick="clearHolding()">منتخب کرپٹو کا بیلنس ختم کریں</button>
+
+<div class="note">
+اپنے اصل Coins کی مقدار اور خریداری قیمت درج کریں۔
+ایپ موجودہ قیمت کے ساتھ آپ کے اندازاً Profit/Loss کا حساب کرے گی۔
+</div>
 </div>
 
-<div class="card">
- <h2>⚙️ سیٹنگز</h2>
- <div class="grid">
-  <div>
-   <label>USD/USDT پاکستانی روپیہ ریٹ</label>
-   <input id="rateSetting" type="number" value="280" min="1" step="any">
-  </div>
-  <div>
-   <label>ڈیفالٹ ٹریڈنگ کمیشن (%)</label>
-   <input id="feeSetting" type="number" value="0.1" min="0" step="any">
-  </div>
- </div>
- <div class="actions">
-  <button class="primary" onclick="saveSettings()">سیٹنگز محفوظ کریں</button>
- </div>
- <div class="notice" style="margin-top:15px">
-  پاکستانی روپوں کا ریٹ دستی طور پر درست رکھیں۔ Binance قیمتیں USDT یا BTC میں دکھاتا ہے۔
-  USDT کی پاکستانی روپے میں ویلیو آپ کے درج کردہ ریٹ کے مطابق ہوگی۔
- </div>
+<div class="panel">
+<h2 class="title">📊 Trading Signal Settings</h2>
+
+<label>ٹائم فریم</label>
+<select id="interval">
+<option value="5m">5 منٹ</option>
+<option value="15m">15 منٹ</option>
+<option value="1h">1 گھنٹہ</option>
+</select>
+
+<label>Trading Pair</label>
+<select id="pairType">
+<option value="USDT">USDT Pairs</option>
+<option value="BTC">BTC Pairs</option>
+</select>
+
+<button onclick="loadSignals()">تازہ سگنلز حاصل کریں</button>
+<button class="secondary" id="autoBtn" onclick="toggleAuto()">آٹو ریفریش: بند</button>
 </div>
 
-<div class="footer">
- JANJUA CRYPTO SIGNAL PRO • Market prices provided by Binance public API
+<div class="panel" id="status">مارکیٹ ڈیٹا لوڈ ہو رہا ہے...</div>
+
+<h2 class="title">📈 میرے کرپٹو سگنلز</h2>
+<div class="grid" id="cards"></div>
+
+<h2 class="title">📋 پورٹ فولیو کی تفصیل</h2>
+<div class="panel tablewrap">
+<table>
+<thead>
+<tr>
+<th>Coin</th>
+<th>مقدار</th>
+<th>قیمت USDT</th>
+<th>مالیت USDT</th>
+<th>مالیت PKR</th>
+<th>Profit/Loss USDT</th>
+</tr>
+</thead>
+<tbody id="portfolioTable"></tbody>
+</table>
 </div>
+
+<footer>
+JANJUA CRYPTO SIGNAL PRO<br>
+مفت Binance عوامی مارکیٹ ڈیٹا<br>
+ٹریڈنگ میں نقصان کا خطرہ موجود ہے۔
+</footer>
 
 </div>
 
 <script>
-const API = "https://api.binance.com/api/v3";
-const STORAGE_KEY = "janjua_crypto_portfolio_v2";
+const coins=[
+"BTC","ETH","BNB","SOL","XRP","DOGE","ADA",
+"TRX","AVAX","LINK","DOT","LTC","BCH","TON","SHIB"
+];
 
-let holdings = [];
-let prices = {};
-let btcPrice = 0;
+let prices={};
+let holdings={};
+let tickerMap={};
+let autoRefresh=false;
+let autoTimer=null;
+let loading=false;
 
-function num(v){
- return Number(v)||0;
+const $=id=>document.getElementById(id);
+
+function fmt(n,d=8){
+ if(!Number.isFinite(n))return "-";
+ return n.toLocaleString("en-US",{maximumFractionDigits:d});
 }
 
-function money(v){
- return "Rs. " + num(v).toLocaleString("en-PK",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
+function money(n){
+ if(!Number.isFinite(n))return "$0.00";
+ return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
-function fmt(v,d=8){
- return num(v).toLocaleString("en-US",{
-  minimumFractionDigits:0,maximumFractionDigits:d
- });
+function pkr(n){
+ if(!Number.isFinite(n))return "₨ 0";
+ return "₨ "+n.toLocaleString("en-US",{maximumFractionDigits:2});
 }
 
 function getRate(){
- return Math.max(1,num(document.getElementById("pkrRate").value)||280);
+ return Number($("pkrRate").value)||280;
 }
 
 function getFee(){
- return Math.max(0,num(document.getElementById("fee").value));
-}
-
-function pairSymbol(coin,quote){
- return coin+quote;
-}
-
-function quoteToPKR(quote){
- if(quote==="USDT") return getRate();
- if(quote==="BTC") return btcPrice*getRate();
- return 0;
-}
-
-function currentPrice(coin,quote){
- return num(prices[pairSymbol(coin,quote)]);
-}
-
-async function fetchJSON(url){
- const response=await fetch(url);
- if(!response.ok) throw new Error("API error");
- return response.json();
-}
-
-async function refreshPrices(){
- const status=document.getElementById("status");
- status.textContent="قیمتیں اپ ڈیٹ ہو رہی ہیں...";
- try{
-  const data=await fetchJSON(API+"/ticker/price");
-  prices={};
-  data.forEach(item=>{
-   prices[item.symbol]=num(item.price);
-  });
-  btcPrice=num(prices["BTCUSDT"]);
-  status.textContent="مارکیٹ کی قیمتیں اپ ڈیٹ ہو گئیں • "+new Date().toLocaleTimeString();
-  renderPortfolio();
- }catch(e){
-  status.textContent="قیمتیں حاصل نہیں ہو سکیں۔ انٹرنیٹ چیک کریں۔";
- }
-}
-
-function updateQuoteOptions(){
- const coin=document.getElementById("coin").value;
- const quote=document.getElementById("quote");
- if(coin==="BTC"){
-  quote.innerHTML='<option value="USDT">BTC/USDT</option>';
- }else{
-  quote.innerHTML='<option value="USDT">'+coin+'/USDT</option><option value="BTC">'+coin+'/BTC</option>';
- }
-}
-
-document.getElementById("coin").addEventListener("change",updateQuoteOptions);
-
-function setCurrentPrice(){
- const coin=document.getElementById("coin").value;
- const quote=document.getElementById("quote").value;
- const price=currentPrice(coin,quote);
- if(price>0){
-  document.getElementById("entryPrice").value=price;
-  document.getElementById("formMessage").innerHTML=
-   '<p class="yellow">موجودہ قیمت درج کر دی گئی ہے۔ اگر آپ نے پہلے خریداری کی تھی تو اپنی اصل خریداری قیمت درج کریں۔</p>';
- }else{
-  document.getElementById("formMessage").innerHTML=
-   '<p class="red">قیمت دستیاب نہیں۔ ریفریش کریں۔</p>';
- }
-}
-
-function saveInvestment(){
- const coin=document.getElementById("coin").value;
- const quote=document.getElementById("quote").value;
- const investPKR=num(document.getElementById("investPKR").value);
- const entryPrice=num(document.getElementById("entryPrice").value);
- const fee=getFee();
- const rate=getRate();
-
- if(investPKR<=0){
-  alert("براہ کرم انویسٹمنٹ پاکستانی روپوں میں درج کریں۔");
-  return;
- }
- if(entryPrice<=0){
-  alert("خریداری کی اصل قیمت درج کریں۔");
-  return;
- }
- const quoteRate=quoteToPKR(quote);
- if(quoteRate<=0){
-  alert("منتخب پیئر کی قیمت دستیاب نہیں۔");
-  return;
- }
-
- // Investment PKR -> selected quote currency
- const investQuote=investPKR/quoteRate;
-
- // Buy fee is accounted for in quantity
- const qty=investQuote/(entryPrice*(1+fee/100));
-
- const holding={
-  id:Date.now().toString(),
-  coin,
-  quote,
-  pair:coin+"/"+quote,
-  investPKR,
-  entryPrice,
-  qty,
-  fee,
-  date:new Date().toISOString()
- };
-
- holdings.push(holding);
- saveLocal();
- renderPortfolio();
-
- document.getElementById("investPKR").value="";
- document.getElementById("entryPrice").value="";
- document.getElementById("formMessage").innerHTML=
-  '<p class="green">انویسٹمنٹ کامیابی سے محفوظ ہوگئی۔</p>';
-}
-
-function saveLocal(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(holdings));
-}
-
-function loadLocal(){
- try{
-  holdings=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
- }catch(e){
-  holdings=[];
- }
-}
-
-function deleteHolding(id){
- if(!confirm("کیا آپ اس انویسٹمنٹ کو حذف کرنا چاہتے ہیں؟")) return;
- holdings=holdings.filter(h=>h.id!==id);
- saveLocal();
- renderPortfolio();
-}
-
-function renderPortfolio(){
- const container=document.getElementById("portfolio");
- if(!holdings.length){
-  container.innerHTML='<div class="empty">ابھی کوئی انویسٹمنٹ درج نہیں کی گئی۔</div>';
-  updateTotals(0,0);
-  return;
- }
-
- let totalInvest=0;
- let totalValue=0;
- let html="";
-
- holdings.forEach(h=>{
-  const price=currentPrice(h.coin,h.quote);
-  const quoteRate=quoteToPKR(h.quote);
-
-  const grossQuote=h.qty*price;
-  const grossPKR=grossQuote*quoteRate;
-
-  // Estimate exit commission
-  const netValuePKR=grossPKR*(1-h.fee/100);
-  const plPKR=netValuePKR-h.investPKR;
-  const plPercent=h.investPKR>0?(plPKR/h.investPKR)*100:0;
-
-  totalInvest+=h.investPKR;
-  totalValue+=netValuePKR;
-
-  const plClass=plPKR>=0?"green":"red";
-  const pricePKR=price*quoteRate;
-  const currentStatus=price>0?"Live":"Price unavailable";
-
-  html+=`
-  <div class="coin-card">
-   <div class="coin-head">
-    <div>
-     <strong>${h.coin}</strong>
-     <span> ${h.pair} • ${currentStatus}</span>
-    </div>
-    <button class="danger" onclick="deleteHolding('${h.id}')">حذف کریں</button>
-   </div>
-   <div class="coin-body">
-    <div class="table-wrap">
-     <table>
-      <thead>
-       <tr>
-        <th>انویسٹمنٹ PKR</th>
-        <th>خریداری قیمت</th>
-        <th>کوائن کی مقدار</th>
-        <th>موجودہ قیمت</th>
-        <th>موجودہ ویلیو PKR</th>
-        <th>نفع / نقصان PKR</th>
-        <th>نفع / نقصان %</th>
-       </tr>
-      </thead>
-      <tbody>
-       <tr>
-        <td>${money(h.investPKR)}</td>
-        <td>${fmt(h.entryPrice,8)} ${h.quote}</td>
-        <td>${fmt(h.qty,10)} ${h.coin}</td>
-        <td>${price>0?fmt(price,8)+" "+h.quote:"--"}<br><small>${price>0?money(pricePKR):""}</small></td>
-        <td>${price>0?money(netValuePKR):"--"}</td>
-        <td class="${plClass}">${price>0?money(plPKR):"--"}</td>
-        <td class="${plClass}">${price>0?plPercent.toFixed(2)+"%":"--"}</td>
-       </tr>
-      </tbody>
-     </table>
-    </div>
-    <div style="font-size:12px;color:#94a3b8;margin-top:10px">
-     خریداری کی تاریخ: ${new Date(h.date).toLocaleString()} |
-     کمیشن: ${h.fee}%
-    </div>
-   </div>
-  </div>`;
- });
-
- container.innerHTML=html;
- updateTotals(totalInvest,totalValue);
-}
-
-function updateTotals(invest,value){
- const pl=value-invest;
- const percent=invest>0?(pl/invest)*100:0;
-
- document.getElementById("totalInvest").textContent=money(invest);
- document.getElementById("totalValue").textContent=money(value);
-
- const plEl=document.getElementById("totalPL");
- plEl.textContent=money(pl);
- plEl.className=pl>=0?"green":"red";
-
- const percentEl=document.getElementById("totalPLPercent");
- percentEl.textContent=percent.toFixed(2)+"%";
- percentEl.className=percent>=0?"green":"red";
+ return (Number($("fee").value)||0)/100;
 }
 
 function saveSettings(){
- const rate=num(document.getElementById("rateSetting").value);
- const fee=num(document.getElementById("feeSetting").value);
-
- if(rate<=0||fee<0){
-  alert("درست ریٹ اور کمیشن درج کریں۔");
-  return;
- }
- document.getElementById("pkrRate").value=rate;
- document.getElementById("fee").value=fee;
- localStorage.setItem("janjua_crypto_rate",rate);
- localStorage.setItem("janjua_crypto_fee",fee);
- renderPortfolio();
- alert("سیٹنگز محفوظ ہوگئیں۔");
+ localStorage.setItem("janjua_pkr",getRate());
+ localStorage.setItem("janjua_fee",$("fee").value);
+ updatePortfolio();
+ alert("ریٹ اور کمیشن محفوظ ہوگئے");
 }
 
 function loadSettings(){
- const rate=localStorage.getItem("janjua_crypto_rate");
- const fee=localStorage.getItem("janjua_crypto_fee");
- if(rate){
-  document.getElementById("pkrRate").value=rate;
-  document.getElementById("rateSetting").value=rate;
- }
- if(fee){
-  document.getElementById("fee").value=fee;
-  document.getElementById("feeSetting").value=fee;
- }
+ const rate=localStorage.getItem("janjua_pkr");
+ const fee=localStorage.getItem("janjua_fee");
+ if(rate)$("pkrRate").value=rate;
+ if(fee!==null)$("fee").value=fee;
 }
 
-loadLocal();
-loadSettings();
-updateQuoteOptions();
-refreshPrices();
+function loadHoldings(){
+ try{
+ holdings=JSON.parse(localStorage.getItem("janjua_holdings")||"{}");
+ }catch(e){holdings={};}
+}
 
-// Update market prices every 30 seconds
-setInterval(refreshPrices,30000);
+function saveHolding(){
+ const coin=$("coin").value;
+ const quantity=Number($("quantity").value);
+ const buyPrice=Number($("buyPrice").value);
+
+ if(!Number.isFinite(quantity)||quantity<0){
+  alert("صحیح مقدار درج کریں");return;
+ }
+
+ if(!Number.isFinite(buyPrice)||buyPrice<=0){
+  alert("صحیح خریداری قیمت درج کریں");return;
+ }
+
+ holdings[coin]={quantity,buyPrice};
+
+ localStorage.setItem("janjua_holdings",JSON.stringify(holdings));
+
+ updatePortfolio();
+
+ alert("آپ کا "+coin+" بیلنس محفوظ ہوگیا");
+}
+
+function clearHolding(){
+ const coin=$("coin").value;
+ delete holdings[coin];
+
+ localStorage.setItem("janjua_holdings",JSON.stringify(holdings));
+
+ updatePortfolio();
+
+ alert(coin+" بیلنس ختم ہوگیا");
+}
+
+function populateCoins(){
+ coins.forEach(c=>{
+  const opt=document.createElement("option");
+  opt.value=c;
+  opt.textContent=c;
+  $("coin").appendChild(opt);
+ });
+}
+
+function updatePortfolio(){
+
+ const rate=getRate();
+ const fee=getFee();
+
+ let total=0;
+ let totalCost=0;
+ let netProfit=0;
+
+ const tbody=$("portfolioTable");
+ tbody.innerHTML="";
+
+ coins.forEach(coin=>{
+
+  const h=holdings[coin];
+
+  if(!h||!h.quantity) return;
+
+  const price=prices[coin]||0;
+
+  const value=h.quantity*price;
+
+  const cost=h.quantity*h.buyPrice;
+
+  // تخمینی خرید و فروخت کمیشن
+  const fees=(value+cost)*fee;
+
+  const profit=value-cost-fees;
+
+  total+=value;
+  totalCost+=cost;
+  netProfit+=profit;
+
+  const tr=document.createElement("tr");
+
+  tr.innerHTML=`
+  <td>${coin}</td>
+  <td>${fmt(h.quantity)}</td>
+  <td>${money(price)}</td>
+  <td>${money(value)}</td>
+  <td>${pkr(value*rate)}</td>
+  <td class="${profit>=0?'green':'red'}">${money(profit)}</td>
+  `;
+
+  tbody.appendChild(tr);
+
+ });
+
+ $("totalUSD").textContent=money(total);
+ $("totalPKR").textContent=pkr(total*rate);
+
+ $("profitUSD").textContent=money(netProfit);
+ $("profitPKR").textContent=pkr(netProfit*rate);
+
+ $("profitUSD").className=netProfit>=0?"green":"red";
+ $("profitPKR").className=netProfit>=0?"green":"red";
+
+}
+
+async function api(url){
+ const r=await fetch(url);
+ if(!r.ok)throw new Error("Binance API Error "+r.status);
+ return await r.json();
+}
+
+async function getTicker(){
+ return await api("https://api.binance.com/api/v3/ticker/24hr");
+}
+
+async function getKlines(symbol,interval){
+ const url="https://api.binance.com/api/v3/klines?symbol="+symbol+
+ "&interval="+interval+"&limit=100";
+
+ const data=await api(url);
+
+ return data.slice(0,-1).map(k=>({
+ time:k[0],
+ open:Number(k[1]),
+ high:Number(k[2]),
+ low:Number(k[3]),
+ close:Number(k[4]),
+ volume:Number(k[5])
+ }));
+}
+
+function EMA(values,period){
+ if(values.length<period)return null;
+
+ let result=values.slice(0,period)
+ .reduce((a,b)=>a+b,0)/period;
+
+ const multiplier=2/(period+1);
+
+ for(let i=period;i<values.length;i++){
+  result=(values[i]-result)*multiplier+result;
+ }
+
+ return result;
+}
+
+function RSI(values,period=14){
+ if(values.length<=period)return null;
+
+ let gain=0,loss=0;
+
+ for(let i=1;i<=period;i++){
+  const diff=values[i]-values[i-1];
+  if(diff>0)gain+=diff;
+  else loss+=Math.abs(diff);
+ }
+
+ let avgGain=gain/period;
+ let avgLoss=loss/period;
+
+ for(let i=period+1;i<values.length;i++){
+  const diff=values[i]-values[i-1];
+
+  avgGain=(avgGain*(period-1)+Math.max(diff,0))/period;
+  avgLoss=(avgLoss*(period-1)+Math.max(-diff,0))/period;
+ }
+
+ if(avgLoss===0)return 100;
+
+ return 100-(100/(1+avgGain/avgLoss));
+}
+
+function ATR(candles,period=14){
+ if(candles.length<=period)return null;
+
+ let trs=[];
+
+ for(let i=1;i<candles.length;i++){
+  const c=candles[i];
+  const p=candles[i-1];
+
+  trs.push(Math.max(
+   c.high-c.low,
+   Math.abs(c.high-p.close),
+   Math.abs(c.low-p.close)
+  ));
+ }
+
+ let value=trs.slice(0,period)
+ .reduce((a,b)=>a+b,0)/period;
+
+ for(let i=period;i<trs.length;i++){
+  value=(value*(period-1)+trs[i])/period;
+ }
+
+ return value;
+}
+
+function analyze(candles){
+
+ const close=candles.map(c=>c.close);
+
+ const price=close[close.length-1];
+
+ const e9=EMA(close,9);
+ const e21=EMA(close,21);
+ const r=RSI(close);
+ const a=ATR(candles);
+
+ if(e9===null||e21===null||r===null||a===null){
+  return {signal:"NO TRADE",price};
+ }
+
+ let signal="NO TRADE";
+ let sl=null,tp=null;
+
+ if(e9>e21&&r>=52&&r<=68){
+  signal="BUY";
+  sl=price-a*1.5;
+  tp=price+a*2.5;
+ }
+
+ else if(e9<e21&&r>=32&&r<=48){
+  signal="SELL";
+  sl=price+a*1.5;
+  tp=price-a*2.5;
+ }
+
+ return {signal,price,entry:price,sl,tp,rsi:r,ema9:e9,ema21:e21};
+}
+
+function createCard(symbol,result,ticker){
+
+ const card=document.createElement("div");
+ card.className="card";
+
+ const pair=symbol.replace("USDT","/USDT").replace("BTC","/BTC");
+
+ let cls="no";
+ let signal="⚪ NO TRADE";
+
+ if(result.signal==="BUY"){
+  cls="buy";signal="🟢 BUY";
+ }
+ if(result.signal==="SELL"){
+  cls="sell";signal="🔴 SELL";
+ }
+
+ const rate=getRate();
+ const fee=getFee();
+
+ // مثال کے طور پر 100 USDT کی ٹریڈ
+ const tradeAmount=100;
+
+ let gross=0;
+ let net=0;
+
+ if(result.signal==="BUY"&&result.tp){
+  gross=(result.tp-result.entry)/result.entry*tradeAmount;
+  net=gross-(tradeAmount*fee)-(tradeAmount*(1+gross/tradeAmount)*fee);
+ }
+
+ if(result.signal==="SELL"&&result.tp){
+  gross=(result.entry-result.tp)/result.entry*tradeAmount;
+  net=gross-(tradeAmount*fee)-(tradeAmount*(1+gross/tradeAmount)*fee);
+ }
+
+ card.innerHTML=`
+ <h2>${pair}</h2>
+
+ <div class="sub">24H تبدیلی: ${fmt(Number(ticker.priceChangePercent),2)}%</div>
+
+ <div class="signal ${cls}">${signal}</div>
+
+ <div class="row"><span>موجودہ قیمت</span><b>${money(result.price)}</b></div>
+ <div class="row"><span>Entry Price</span><b>${money(result.entry)}</b></div>
+ <div class="row"><span>Stop Loss</span><b class="red">${money(result.sl)}</b></div>
+ <div class="row"><span>Take Profit</span><b class="green">${money(result.tp)}</b></div>
+ <div class="row"><span>RSI</span><b>${fmt(result.rsi,2)}</b></div>
+
+ <div class="row"><span>مثالی Net Profit (USDT)</span><b class="${net>=0?'green':'red'}">${money(net)}</b></div>
+ <div class="row"><span>مثالی Net Profit (PKR)</span><b class="${net>=0?'green':'red'}">${pkr(net*rate)}</b></div>
+
+ <div class="note">
+ یہ $100 کی مثال ہے۔ آپ کی اصل مقدار کے مطابق نتیجہ مختلف ہوگا۔
+ کمیشن خرید و فروخت دونوں جانب شامل ہے۔
+ سگنل منافع کی ضمانت نہیں۔
+ </div>
+ `;
+
+ return card;
+}
+
+async function loadSignals(){
+
+ if(loading)return;
+ loading=true;
+
+ $("status").textContent="Binance مارکیٹ ڈیٹا لوڈ ہو رہا ہے...";
+ $("cards").innerHTML="";
+
+ try{
+
+  const interval=$("interval").value;
+  const type=$("pairType").value;
+
+  const ticker=await getTicker();
+
+  tickerMap={};
+
+  ticker.forEach(t=>tickerMap[t.symbol]=t);
+
+  coins.forEach(coin=>{
+   const t=tickerMap[coin+"USDT"];
+   if(t)prices[coin]=Number(t.lastPrice);
+  });
+
+  updatePortfolio();
+
+  let pairs=coins.map(c=>c+(type==="USDT"?"USDT":"BTC"));
+
+  pairs=pairs.filter(p=>tickerMap[p]);
+
+  pairs.sort((a,b)=>
+   Number(tickerMap[b].quoteVolume||0)-
+   Number(tickerMap[a].quoteVolume||0)
+  );
+
+  let buy=0,sell=0;
+
+  for(let i=0;i<pairs.length;i+=4){
+
+   const batch=pairs.slice(i,i+4);
+
+   const results=await Promise.allSettled(
+    batch.map(async symbol=>{
+     const candles=await getKlines(symbol,interval);
+     return {symbol,result:analyze(candles)};
+    })
+   );
+
+   results.forEach(item=>{
+
+    if(item.status!=="fulfilled")return;
+
+    const d=item.value;
+
+    if(d.result.signal==="BUY")buy++;
+    if(d.result.signal==="SELL")sell++;
+
+    const card=createCard(
+     d.symbol,
+     d.result,
+     tickerMap[d.symbol]
+    );
+
+    $("cards").appendChild(card);
+
+   });
+
+  }
+
+  $("status").innerHTML=
+  "✅ مارکیٹ تجزیہ مکمل<br>"+
+  "ٹائم فریم: "+interval+
+  "<br>Pairs: "+pairs.length+
+  "<br>BUY Signals: "+buy+
+  "<br>SELL Signals: "+sell+
+  "<br>اپ ڈیٹ: "+new Date().toLocaleTimeString();
+
+ }catch(e){
+
+  $("status").textContent=
+  "❌ Binance ڈیٹا نہیں ملا۔ انٹرنیٹ چیک کریں۔ "+e.message;
+
+ }
+
+ loading=false;
+}
+
+function toggleAuto(){
+
+ autoRefresh=!autoRefresh;
+
+ if(autoRefresh){
+
+  $("autoBtn").textContent="آٹو ریفریش: آن";
+
+  autoTimer=setInterval(loadSignals,60000);
+
+ }else{
+
+  $("autoBtn").textContent="آٹو ریفریش: بند";
+
+  clearInterval(autoTimer);
+
+ }
+
+}
+
+loadSettings();
+loadHoldings();
+populateCoins();
+loadSignals();
+
 </script>
 </body>
 </html>
