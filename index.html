@@ -48,7 +48,38 @@ th{background:#edf3f9}
 .trend-card strong{font-size:17px}
 #pair optgroup{font-weight:bold}
 #pair option{font-weight:normal;padding:5px}
-@media(max-width:480px){.trend-boxes{grid-template-columns:1fr}}
+
+/* فیصدی UP / DOWN / SIDEWAYS کو ایک لائن میں مختصر رکھنا */
+.probability-stats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:5px;
+}
+
+.probability-stats .stat{
+ padding:7px 3px;
+ min-width:0;
+}
+
+.probability-stats small{
+ font-size:10px;
+ line-height:1.3;
+}
+
+.probability-stats strong{
+ font-size:16px;
+}
+
+#pairSearch{
+ margin-bottom:7px;
+}
+
+@media(max-width:480px){
+ .trend-boxes{grid-template-columns:1fr}
+ .probability-stats{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
 </style>
 </head>
 
@@ -65,6 +96,9 @@ th{background:#edf3f9}
 
 <div class="grid">
 <div>
+<label for="pairSearch">پیئر تلاش کریں</label>
+<input id="pairSearch" type="search" placeholder="🔍 BTC، ETH، SOL لکھیں">
+
 <label for="pair">کرپٹو پیئر منتخب کریں</label>
 <select id="pair">
 <option value="BTCUSDT">BTC/USDT</option>
@@ -157,24 +191,24 @@ th{background:#edf3f9}
 </div>
 </div>
 
-<!-- نیا فیصدی رجحان خانہ -->
+<!-- اگلی کینڈل کا متوقع رجحان -->
 <div class="card" style="background:#f8fbff;border:1px solid #d5e3f2;margin-top:14px">
 <h2>اگلی کینڈل کا متوقع رجحان</h2>
 
-<div class="stats">
+<div class="probability-stats">
 
 <div class="stat" style="background:#e8f7ed">
-<small>UP — اوپر جانے کا امکان</small>
+<small>UP — اوپر</small>
 <strong id="probUp" style="color:#16834a">—%</strong>
 </div>
 
 <div class="stat" style="background:#fff0f0">
-<small>DOWN — نیچے جانے کا امکان</small>
+<small>DOWN — نیچے</small>
 <strong id="probDown" style="color:#b83232">—%</strong>
 </div>
 
 <div class="stat" style="background:#fff8e6">
-<small>SIDEWAYS — سائیڈ وے امکان</small>
+<small>SIDEWAYS</small>
 <strong id="probSide" style="color:#b07800">—%</strong>
 </div>
 
@@ -189,8 +223,6 @@ th{background:#edf3f9}
 یہ یقینی پیش گوئی یا حقیقی تصدیق شدہ احتمال نہیں۔
 </p>
 </div>
-
-<!-- RSI اور EMA اندرونی حساب کے لیے موجود ہیں -->
 
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div>
 
@@ -298,6 +330,27 @@ const intervals=[
 '5m','10m','15m','30m','1h','2h','4h','6h','8h','12h','1d'
 ];
 
+/* پیئر سرچ فنکشن */
+function applyPairSearch(){
+ const search=$('pairSearch').value.trim().toUpperCase().replace(/\//g,'');
+ const select=$('pair');
+
+ Array.from(select.options).forEach(option=>{
+  const optionText=option.textContent.toUpperCase().replace(/\//g,'');
+  const optionValue=option.value.toUpperCase();
+
+  option.hidden=!(
+   optionText.includes(search)||
+   optionValue.includes(search)
+  );
+ });
+
+ Array.from(select.querySelectorAll('optgroup')).forEach(group=>{
+  const visible=Array.from(group.options).some(option=>!option.hidden);
+  group.hidden=!visible;
+ });
+}
+
 async function loadPairs(){
  try{
   const [exchangeResponse,tickerResponse]=await Promise.all([
@@ -371,12 +424,17 @@ async function loadPairs(){
    $('pair').value='BTCUSDT';
   }
 
+  /* سرچ کو تازہ پیئر لسٹ پر بھی لاگو کریں */
+  applyPairSearch();
+
  }catch(e){
   console.warn('Pair list error:',e);
 
   if(!$('pair').options.length){
    $('pair').innerHTML='<option value="BTCUSDT">BTC/USDT</option>';
   }
+
+  applyPairSearch();
 
   $('refreshStatus').textContent=
    'پیئر لسٹ اپڈیٹ نہیں ہو سکی۔ انٹرنیٹ چیک کریں۔';
@@ -447,15 +505,13 @@ function trendLookback(interval){
  return `${total} منٹ`;
 }
 
-/* نیا فنکشن: UP / DOWN / SIDEWAYS فیصدی اندازہ */
-
+/* UP / DOWN / SIDEWAYS فیصدی اندازہ */
 function calculateCandleProbability(e9,e21,rv,trendChange,closes){
 
  let upScore=0;
  let downScore=0;
  let sideScore=0;
 
- // EMA رجحان
  if(e9>e21){
   upScore+=3;
  }else if(e9<e21){
@@ -464,7 +520,6 @@ function calculateCandleProbability(e9,e21,rv,trendChange,closes){
   sideScore+=3;
  }
 
- // RSI رجحان
  if(rv>=55&&rv<70){
   upScore+=2;
  }else if(rv>30&&rv<=45){
@@ -473,7 +528,6 @@ function calculateCandleProbability(e9,e21,rv,trendChange,closes){
   sideScore+=2;
  }
 
- // قیمت کا پچھلا رجحان
  if(trendChange>0.05){
   upScore+=2;
  }else if(trendChange< -0.05){
@@ -482,7 +536,6 @@ function calculateCandleProbability(e9,e21,rv,trendChange,closes){
   sideScore+=2;
  }
 
- // آخری دو قیمتوں کی حرکت
  const last=closes[closes.length-1];
  const previous=closes[closes.length-2];
 
@@ -577,7 +630,6 @@ async function loadSignal(){
   const e21=ema(closes.slice(-60),21);
   const rv=rsi(closes,14);
 
-  // نئی فیصدی پیش گوئی
   calculateCandleProbability(
    e9,
    e21,
@@ -759,6 +811,7 @@ async function refreshAll(){
  await loadSignal();
 }
 
+$('pairSearch').addEventListener('input',applyPairSearch);
 $('pair').addEventListener('change',loadSignal);
 $('interval').addEventListener('change',loadSignal);
 $('pkrRate').addEventListener('change',renderPortfolio);
