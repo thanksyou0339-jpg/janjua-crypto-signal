@@ -17,6 +17,7 @@ button{border:0;background:#1769aa;color:#fff;font-weight:bold;cursor:pointer;ma
 button.secondary{background:#596b7c}button.buy{background:#16834a}button.sell{background:#b83232}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
 .stat{background:#eef4fb;border-radius:9px;padding:12px;text-align:center}.stat small{display:block;color:#5d6b7a;margin-bottom:5px}.stat strong{font-size:18px;overflow-wrap:anywhere}
+.pair-top{background:#16834a;color:#fff;border-radius:12px;padding:16px;text-align:center;margin-bottom:10px;font-size:24px;font-weight:bold}.pair-top small{display:block;font-size:13px;color:#e3f6e9;margin-bottom:5px}.main-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.trade-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:9px}.level-entry{background:#e9f6ee}.level-stop{background:#fff0f0}.level-take{background:#fff8e6}
 .status{padding:10px;border-radius:8px;text-align:center;font-weight:bold;background:#eef4fb;margin-top:10px}
 .buytext{color:#16834a}.selltext{color:#b83232}.neutral{color:#b07800}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{padding:9px;border-bottom:1px solid #e5eaf0;text-align:center}th{background:#edf3f9}
@@ -46,18 +47,18 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{p
 
 <div class="card">
 <h2>منتخب پیئر کی موجودہ صورتحال</h2>
-<div class="stats">
-<div class="stat"><small>پیئر</small><strong id="symbolText">BTC/USDT</strong></div>
-<div class="stat"><small>موجودہ قیمت (USDT)</small><strong id="price">—</strong></div>
+<div class="pair-top"><small>منتخب پیئر</small><span id="symbolText">BTC/USDT</span></div>
+<div class="main-values">
+<div class="stat"><small>موجودہ قیمت (USDT / ڈالر)</small><strong id="price">—</strong></div>
 <div class="stat"><small>پاکستانی روپے (PKR)</small><strong id="pricePKR">—</strong></div>
 <div class="stat"><small>سگنل</small><strong id="signal">—</strong></div>
-<div class="stat"><small>RSI</small><strong id="rsi">—</strong></div>
-<div class="stat"><small>EMA 9</small><strong id="ema9">—</strong></div>
-<div class="stat"><small>EMA 21</small><strong id="ema21">—</strong></div>
-<div class="stat"><small>اندازاً Entry</small><strong id="entry">—</strong></div>
-<div class="stat"><small>Stop Loss</small><strong id="sl">—</strong></div>
-<div class="stat"><small>Take Profit</small><strong id="tp">—</strong></div>
 </div>
+<div class="trade-levels">
+<div class="stat level-entry"><small>Entry (داخلے کی قیمت)</small><strong id="entry">—</strong></div>
+<div class="stat level-stop"><small>Stop Loss (اسٹاپ لاس)</small><strong id="sl">—</strong></div>
+<div class="stat level-take"><small>Take Profit (منافع کی حد)</small><strong id="tp">—</strong></div>
+</div>
+<!-- RSI اور EMA سگنل کے اندرونی حساب کے لیے برقرار ہیں؛ صارف کو ظاہر نہیں کیے جاتے۔ -->
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div>
 <p class="note">چارٹ اور کینڈل اسٹک شامل نہیں ہیں۔ صرف منتخب پیئر کی قیمت اور سگنل دکھایا جاتا ہے۔ سگنل تکنیکی اشاروں پر مبنی ہے، مالی منافع کی ضمانت نہیں۔</p>
 </div>
@@ -150,7 +151,6 @@ async function loadSignal(){
   else if(e9<e21&&rv<=50&&rv>30){sig='SELL';cls='selltext'}
   $('price').textContent=fmt(currentPrice,8);
   $('pricePKR').textContent=fmt(currentPrice*rate,2);
-  $('rsi').textContent=fmt(rv,2);$('ema9').textContent=fmt(e9,8);$('ema21').textContent=fmt(e21,8);
   $('signal').textContent=sig;$('signal').className=cls;
   $('entry').textContent=fmt(currentPrice,8);
   $('sl').textContent=fmt(sig==='BUY'?currentPrice*.99:currentPrice*1.01,8);
