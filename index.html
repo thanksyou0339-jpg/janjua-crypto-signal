@@ -46,6 +46,14 @@ th{background:#edf3f9}
 .trend-card strong{font-size:17px}
 #pair optgroup{font-weight:bold}
 #pair option{font-weight:normal;padding:5px}
+.top-movers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px}
+.mover{border-radius:10px;padding:10px;text-align:center;border:1px solid #dce5ed;background:#f5f8fb}
+.mover strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.mover small{display:block;font-size:11px;color:#647384;margin-bottom:5px}
+.mover .change{font-size:15px;font-weight:bold;margin-top:5px}
+.mover.up{background:#e8f7ed;border-color:#b9e2c7;color:#16834a}
+.mover.down{background:#fff0f0;border-color:#efc4c4;color:#b83232}
+.mover.flat{background:#fff8e6;border-color:#ead9a8;color:#b07800}
 .probability-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .probability-stats .stat{padding:7px 3px;min-width:0}
 .probability-stats small{font-size:10px;line-height:1.3}
@@ -84,6 +92,12 @@ th{background:#edf3f9}
 </div>
 <button id="refreshBtn">ابھی قیمت اور سگنل اپڈیٹ کریں</button>
 <div id="refreshStatus">خودکار اپڈیٹ ہر 60 سیکنڈ بعد فعال ہے۔</div>
+</div>
+
+<div class="card" id="topMoversCard">
+<h2>🏆 آج کے Top 5 UP پیئرز — Binance 24H</h2>
+<p class="note">24 گھنٹے میں سب سے زیادہ مثبت تبدیلی والے USDT Spot پیئرز۔ سبز = اوپر، سرخ = نیچے، زرد = تقریباً مستحکم۔ فہرست خودکار طور پر اپڈیٹ ہوگی۔</p>
+<div id="topMovers" class="top-movers"><div class="mover flat">ڈیٹا لوڈ ہو رہا ہے…</div></div>
 </div>
 
 <div class="card">
@@ -127,6 +141,8 @@ th{background:#edf3f9}
 <p class="note">یہ فیصد EMA، RSI اور قیمت کے رجحان سے تیار کردہ تخمینہ ہے۔ یہ یقینی پیش گوئی یا حقیقی تصدیق شدہ احتمال نہیں۔</p>
 </div>
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div>
+<button id="whatsappBtn" style="background:#16834a">📸 سگنل کی تصویر WhatsApp پر بھیجیں</button>
+<div class="note" id="whatsappStatus" style="text-align:center;margin-top:7px">تصویر بنے گی اور WhatsApp چیٹ کھلے گی۔</div>
 <p class="note">چارٹ اور کینڈل اسٹک شامل نہیں ہیں۔ صرف منتخب پیئر کی صورتحال، سگنل اور رجحان دکھایا جاتا ہے۔ یہ تکنیکی اندازے ہیں، مالی منافع کی ضمانت نہیں۔</p>
 </div>
 
@@ -171,6 +187,7 @@ th{background:#edf3f9}
 </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=(n,d=4)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -189,6 +206,24 @@ function applyPairSearch(){
  });
 }
 
+function renderTopMovers(items){
+ const host=$('topMovers');
+ if(!items.length){
+  host.innerHTML='<div class="mover flat">اس وقت کوئی مثبت Top پیئر دستیاب نہیں۔</div>';
+  return;
+ }
+ host.innerHTML=items.map((item,index)=>{
+  const change=Number(item.change)||0;
+  const cls=change>0?'up':change<0?'down':'flat';
+  const sign=change>0?'+':'';
+  return `<div class="mover ${cls}">
+   <small>TOP ${index+1} • 24H UP</small>
+   <strong>${item.baseAsset}/USDT</strong>
+   <div class="change">${sign}${change.toFixed(2)}%</div>
+  </div>`;
+ }).join('');
+}
+
 async function loadPairs(){
  try{
   const [er,tr]=await Promise.all([fetch('https://api.binance.com/api/v3/exchangeInfo'),fetch('https://api.binance.com/api/v3/ticker/24hr')]);
@@ -197,7 +232,20 @@ async function loadPairs(){
   const valid=exchangeData.symbols.filter(s=>s.status==='TRADING'&&s.isSpotTradingAllowed===true&&s.quoteAsset==='USDT');
   const validSet=new Set(valid.map(s=>s.symbol));
   const tickerMap=new Map(tickerData.filter(t=>validSet.has(t.symbol)).map(t=>[t.symbol,t]));
-  const top20=valid.map(s=>({symbol:s.symbol,baseAsset:s.baseAsset,change:Number(tickerMap.get(s.symbol)?.priceChangePercent||0)})).sort((a,b)=>b.change-a.change).slice(0,20);
+  const ranked=valid.map(s=>({
+   symbol:s.symbol,baseAsset:s.baseAsset,
+   change:Number(tickerMap.get(s.symbol)?.priceChangePercent||0),
+   quoteVolume:Number(tickerMap.get(s.symbol)?.quoteVolume||0)
+  })).filter(s=>Number.isFinite(s.change)&&tickerMap.has(s.symbol));
+
+  // Dropdown: percentage change کے لحاظ سے Top 20 پیئرز
+  const top20=ranked.slice().sort((a,b)=>b.change-a.change).slice(0,20);
+
+  // الگ پینل: صرف مثبت 24H تبدیلی والے Top 5 (زیادہ سے زیادہ 5)
+  const topMovers=ranked.filter(s=>s.change>0)
+   .sort((a,b)=>b.change-a.change).slice(0,5);
+  renderTopMovers(topMovers);
+
   const topSet=new Set(top20.map(s=>s.symbol));
   const remaining=valid.filter(s=>!topSet.has(s.symbol)).sort((a,b)=>a.baseAsset.localeCompare(b.baseAsset));
   const old=$('pair').value;
@@ -348,6 +396,57 @@ function renderPortfolio(){
  $('holdings').innerHTML=rows||'<tr><td colspan="7">ابھی کوئی ہولڈنگ نہیں</td></tr>';
  $('history').innerHTML=ledger.slice().reverse().map(t=>`<tr><td>${new Date(t.time).toLocaleString()}</td><td>${t.symbol.replace('USDT','/USDT')}</td><td>${t.side}</td><td>${fmt(t.qty,8)}</td><td>${fmt(t.price,8)}</td><td>${fmt(t.amount,2)}</td><td>${fmt(t.pkr,2)}</td><td>${fmt(t.fee,4)}</td></tr>`).join('')||'<tr><td colspan="8">ابھی کوئی ریکارڈ نہیں</td></tr>';
 }
+async function shareSignalToWhatsApp(){
+ const symbol=$('pair').value.replace('USDT','/USDT');
+ const interval=$('interval').value;
+ const sig=$('signal').textContent;
+ const decision=$('exactPoint').textContent!=='— —'?$ ('exactPoint').textContent:
+                $('riskManagement').textContent!=='— —'?$ ('riskManagement').textContent:
+                $('tradeBuy').textContent;
+ const message=`JANJUA CRYPTO SIGNAL PRO\nPair: ${symbol}\nTimeframe: ${interval}\nSignal: ${sig}\n${decision}\nPrice: ${fmt(currentPrice,8)} USDT\nیہ تکنیکی اندازہ ہے، منافع کی ضمانت نہیں۔`;
+ const phone='923021725639';
+ const chatUrl='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+ // Chat window is opened immediately to avoid popup blockers.
+ const chatWindow=window.open(chatUrl,'_blank');
+ $('whatsappStatus').textContent='سگنل کی تصویر تیار ہو رہی ہے…';
+ try{
+  if(typeof html2canvas!=='function')throw new Error('تصویر بنانے کی لائبریری لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔');
+  const capture=$('topMoversCard').parentElement;
+  const canvas=await html2canvas(capture,{
+   scale:2,
+   backgroundColor:'#f2f5f8',
+   useCORS:true,
+   logging:false
+  });
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw new Error('تصویر تیار نہیں ہو سکی۔');
+  const file=new File([blob],`JANJUA-${$('pair').value}-${Date.now()}.png`,{type:'image/png'});
+  // Native share sheet on compatible Android browsers; WhatsApp can be selected.
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{
+    await navigator.share({files:[file],title:'JANJUA Crypto Signal',text:message});
+    $('whatsappStatus').textContent='تصویر شیئر کرنے کے لیے شیئر شیٹ کھل گئی۔ WhatsApp منتخب کریں۔';
+    return;
+   }catch(shareError){
+    if(shareError&&shareError.name==='AbortError'){
+     $('whatsappStatus').textContent='شیئر منسوخ ہوا۔ WhatsApp چیٹ کھلی ہو تو تصویر ڈاؤن لوڈز سے منسلک کریں۔';
+     return;
+    }
+   }
+  }
+  // Fallback: download image; WhatsApp chat opens to the saved target number.
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=file.name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+  if(!chatWindow)window.location.href=chatUrl;
+  $('whatsappStatus').textContent='تصویر ڈاؤن لوڈ ہو گئی۔ کھلی WhatsApp چیٹ میں اٹیچمنٹ 📎 سے تصویر منتخب کرکے بھیج دیں۔';
+ }catch(error){
+  if(!chatWindow)window.location.href=chatUrl;
+  $('whatsappStatus').textContent='تصویر بنانے میں مسئلہ: '+error.message+' WhatsApp چیٹ کھل گئی ہے۔';
+ }
+}
 async function refreshAll(){await loadPairs();await loadSignal();}
 $('pairSearch').addEventListener('input',applyPairSearch);
 $('pair').addEventListener('change',loadSignal);
@@ -355,6 +454,7 @@ $('interval').addEventListener('change',loadSignal);
 $('pkrRate').addEventListener('change',renderPortfolio);
 $('fee').addEventListener('change',()=>{});
 $('refreshBtn').addEventListener('click',refreshAll);
+$('whatsappBtn').addEventListener('click',shareSignalToWhatsApp);
 $('tradeBtn').addEventListener('click',trade);
 $('clearBtn').addEventListener('click',()=>{if(confirm('کیا آپ واقعی تمام BUY/SELL ریکارڈ حذف کرنا چاہتے ہیں؟')){ledger=[];persist();renderPortfolio();$('tradeMsg').textContent='تمام ریکارڈ حذف کر دیا گیا۔';}});
 refreshAll();
