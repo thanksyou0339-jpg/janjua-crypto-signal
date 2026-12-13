@@ -197,6 +197,8 @@ th{background:#edf3f9}
 const $=id=>document.getElementById(id);
 const fmt=(n,d=4)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 let prices={},currentPrice=0,autoTimer=null;
+// موازنہ والی فہرست کی پیئر سیریل ایک مرتبہ مقرر؛ ہر ریفریش پر صرف ویلیوز اپ ڈیٹ ہوں گی۔
+let pinnedComparisonSymbols=[];
 let ledger=JSON.parse(localStorage.getItem('janjuaCryptoLedger')||'[]');
 
 function applyPairSearch(){
@@ -215,11 +217,13 @@ function renderTopMovers(rows){
  const host=$('topMovers');
  if(!rows||!rows.length){host.innerHTML='<div class="mover flat">ڈیٹا ابھی دستیاب نہیں۔</div>';return;}
  host.innerHTML=`<div class="tablewrap"><table style="min-width:1050px"><thead><tr>
- <th>درجہ</th><th>پیئر</th><th>6 گھنٹے تبدیلی</th><th>15m سگنل</th><th>30m سگنل</th><th>1h سگنل</th><th>رجحان</th><th>Entry (USDT)</th><th>Stop Loss</th><th>Take Profit</th>
+ <th>درجہ</th><th>پیئر</th><th>6 گھنٹے پہلے اوپن</th><th>موجودہ قیمت</th><th>فرق</th><th>6 گھنٹے تبدیلی</th><th>15m سگنل</th><th>30m سگنل</th><th>1h سگنل</th><th>رجحان</th><th>Entry (USDT)</th><th>Stop Loss</th><th>Take Profit</th>
  </tr></thead><tbody>${rows.map((r,i)=>{
   const change=Number(r.change6h)||0,chgClass=change>0?'buytext':change<0?'selltext':'neutral';
+  const diff=Number(r.currentPrice)-Number(r.open6h),diffClass=diff>0?'buytext':diff<0?'selltext':'neutral';
+  const direction=diff>0?'▲ اوپر':diff<0?'▼ نیچے':'— برابر';
   const sigCell=s=>`<span class="${s==='BUY'?'buytext':s==='SELL'?'selltext':'neutral'}"><b>${s}</b></span>`;
-  return `<tr><td>${i+1}</td><td><b>${r.symbol.replace('USDT','/USDT')}</b></td><td class="${chgClass}">${change>=0?'+':''}${change.toFixed(2)}%</td><td>${sigCell(r.s15)}</td><td>${sigCell(r.s30)}</td><td>${sigCell(r.s1h)}</td><td class="${r.trend==='UP'?'buytext':r.trend==='DOWN'?'selltext':'neutral'}">${r.trend==='UP'?'اوپر':r.trend==='DOWN'?'نیچے':'سائیڈ وے'}</td><td>${fmt(r.entry,8)}</td><td>${fmt(r.sl,8)}</td><td>${fmt(r.tp,8)}</td></tr>`;
+  return `<tr><td>${i+1}</td><td><b>${r.symbol.replace('USDT','/USDT')}</b></td><td>${fmt(r.open6h,8)}</td><td>${fmt(r.currentPrice,8)}</td><td class="${diffClass}">${diff>=0?'+':''}${fmt(diff,8)}<br><small>${direction}</small></td><td class="${chgClass}">${change>=0?'+':''}${change.toFixed(2)}%</td><td>${sigCell(r.s15)}</td><td>${sigCell(r.s30)}</td><td>${sigCell(r.s1h)}</td><td class="${r.trend==='UP'?'buytext':r.trend==='DOWN'?'selltext':'neutral'}">${r.trend==='UP'?'اوپر':r.trend==='DOWN'?'نیچے':'سائیڈ وے'}</td><td>${fmt(r.entry,8)}</td><td>${fmt(r.sl,8)}</td><td>${fmt(r.tp,8)}</td></tr>`;
  }).join('')}</tbody></table></div><p class="note">ترتیب تکنیکی سگنل کی مجموعی طاقت اور 6 گھنٹے کی حرکت کے مطابق ہے۔ WAIT کا مطلب واضح تصدیق نہیں۔ یہ اندازہ ہے، منافع کی ضمانت نہیں۔`;
 }
 
@@ -240,24 +244,32 @@ async function analyzeCandidate(symbol,ticker){
   getKlines(symbol,'1h').then(a=>a.slice(-7)),
   getKlines(symbol,'15m'),getKlines(symbol,'30m'),getKlines(symbol,'1h')
  ]);
- const change6h=(()=>{const first=Number(k6[0]?.[1]),last=Number(k6.at(-1)?.[4]);return first>0&&last>0?(last-first)/first*100:Number(ticker?.priceChangePercent||0);})();
+ const open6h=Number(k6[0]?.[1]||0);
+ const livePrice=Number(ticker?.lastPrice||ticker?.price||k6.at(-1)?.[4]||0);
+ const change6h=open6h>0&&livePrice>0?(livePrice-open6h)/open6h*100:Number(ticker?.priceChangePercent||0);
  const c15=k15.map(k=>Number(k[4])).filter(x=>x>0),c30=k30.map(k=>Number(k[4])).filter(x=>x>0),c1h=k1h.map(k=>Number(k[4])).filter(x=>x>0);
  const a=signalForCloses(c15),b=signalForCloses(c30),c=signalForCloses(c1h);
- const price=Number(ticker?.lastPrice||ticker?.price||c1h.at(-1)||0);
+ const price=livePrice||c1h.at(-1)||0;
  const consensus=[a,b,c].reduce((sum,x)=>sum+x.score,0);
  const trend=c.trend;
  const primary=(c.signal!=='WAIT'?c.signal:(b.signal!=='WAIT'?b.signal:a.signal));
  const entry=price,sl=primary==='SELL'?price*1.012:price*.988,tp=primary==='SELL'?price*.976:price*1.024;
- return {symbol,change6h,s15:a.signal,s30:b.signal,s1h:c.signal,trend,entry,sl,tp,score:consensus+Math.max(-2,Math.min(2,change6h/3)),quoteVolume:Number(ticker?.quoteVolume||0)};
+ return {symbol,open6h,currentPrice:price,change6h,s15:a.signal,s30:b.signal,s1h:c.signal,trend,entry,sl,tp,score:consensus+Math.max(-2,Math.min(2,change6h/3)),quoteVolume:Number(ticker?.quoteVolume||0)};
 }
 
 async function buildSixHourComparison(valid,tickerMap){
- const candidates=valid.map(s=>({symbol:s.symbol,quoteVolume:Number(tickerMap.get(s.symbol)?.quoteVolume||0)}))
-  .filter(x=>x.quoteVolume>0).sort((a,b)=>b.quoteVolume-a.quoteVolume).slice(0,8);
- const rows=[];let cursor=0;
- const worker=async()=>{while(cursor<candidates.length){const item=candidates[cursor++];try{rows.push(await analyzeCandidate(item.symbol,tickerMap.get(item.symbol)));}catch(e){console.warn('Pair scan skipped',item.symbol,e);}}};
+ // پہلی بار 8 پیئرز منتخب کریں؛ بعد کے refresh پر یہی serial/order برقرار رہے گی۔
+ if(!pinnedComparisonSymbols.length){
+  pinnedComparisonSymbols=valid.map(s=>({symbol:s.symbol,quoteVolume:Number(tickerMap.get(s.symbol)?.quoteVolume||0)}))
+   .filter(x=>x.quoteVolume>0).sort((a,b)=>b.quoteVolume-a.quoteVolume).slice(0,8).map(x=>x.symbol);
+ }
+ const validSet=new Set(valid.map(s=>s.symbol));
+ const candidates=pinnedComparisonSymbols.filter(symbol=>validSet.has(symbol));
+ const rows=new Array(candidates.length);let cursor=0;
+ const worker=async()=>{while(cursor<candidates.length){const index=cursor++,symbol=candidates[index];try{rows[index]=await analyzeCandidate(symbol,tickerMap.get(symbol));}catch(e){console.warn('Pair scan skipped',symbol,e);}}};
  await Promise.all(Array.from({length:4},()=>worker()));
- return rows.sort((a,b)=>b.score-a.score||b.change6h-a.change6h);
+ // rows serial index میں return ہوتے ہیں، score یا live movement کے مطابق re-sort نہیں ہوتے۔
+ return rows.filter(Boolean);
 }
 
 async function loadPairs(){
