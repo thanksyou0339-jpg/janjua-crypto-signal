@@ -104,6 +104,11 @@ th{background:#edf3f9}
 <h2>منتخب پیئر کی موجودہ صورتحال</h2>
 <div class="pair-top"><small>منتخب پیئر</small><span id="symbolText">BTC/USDT</span></div>
 
+<div class="stat" style="background:#eef4fb;margin:0 0 10px">
+ <small>موجودہ مارکیٹ ویلیو (USDT) — ہمیشہ لائیو</small>
+ <strong id="marketPrice" style="font-size:20px;color:#1769aa">—</strong>
+</div>
+
 <div class="main-values">
 <div class="stat" style="background:#e8f7ed">
 <small>EXACT POINT — مارکیٹ کا درست پوائنٹ</small>
@@ -307,7 +312,7 @@ function calculateCandleProbability(e9,e21,rv,trendChange,closes){
  $('nextCandleTrend').textContent=text+' | اندازاً '+Math.max(up,down,side)+'%';
 }
 
-/* تین فیصلوں میں سے صرف ایک باکس فعال */
+/* تین فیصلوں میں سے صرف ایک باکس فعال؛ مارکیٹ ویلیو الگ ہمیشہ دکھتی ہے */
 function updateTradeDecision(sig,price){
  $('exactPoint').textContent='— —';
  $('riskManagement').textContent='— —';
@@ -323,7 +328,7 @@ function updateTradeDecision(sig,price){
   $('riskManagement').textContent='RISK MANAGEMENT — SL: '+fmt(price*1.01,8)+' | TP: '+fmt(price*.98,8);
   $('riskManagement').style.color='#b07800';
  }else{
-  $('exactPoint').textContent='EXACT POINT — انٹری: '+fmt(price,8);
+  $('exactPoint').textContent='EXACT POINT — ابھی انٹری کی تصدیق نہیں';
   $('exactPoint').style.color='#1769aa';
  }
 }
@@ -332,13 +337,29 @@ async function loadSignal(){
  const symbol=$('pair').value,interval=$('interval').value,rate=Number($('pkrRate').value)||0;
  $('symbolText').textContent=symbol.replace('USDT','/USDT');
  $('refreshStatus').textContent='ڈیٹا اپڈیٹ ہو رہا ہے…';
+ $('signalStatus').textContent='Binance سے ڈیٹا حاصل ہو رہا ہے…';
+
  try{
-  const [ticker,klines]=await Promise.all([
-   fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`).then(r=>{if(!r.ok)throw Error('Price API error');return r.json();}),
-   getKlines(symbol,interval)
-  ]);
-  currentPrice=Number(ticker.price);prices[symbol]=currentPrice;
-  const closes=klines.map(k=>Number(k[4]));
+  // لائیو قیمت پہلے الگ حاصل کریں تاکہ کینڈل API میں مسئلہ ہو تب بھی قیمت/Entry/SL/TP ڈیش نہ ہوں
+  const tickerResponse=await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${encodeURIComponent(symbol)}`);
+  if(!tickerResponse.ok)throw Error('Binance سے مارکیٹ قیمت حاصل نہیں ہوئی۔');
+  const ticker=await tickerResponse.json();
+  currentPrice=Number(ticker.price);
+  if(!(currentPrice>0))throw Error('Binance کی قیمت درست نہیں۔');
+  prices[symbol]=currentPrice;
+
+  $('marketPrice').textContent=fmt(currentPrice,8);
+  $('entry').textContent=fmt(currentPrice,8);
+  // جب سگنل کینڈلز کا انتظار ہو، ابتدائی رسک لیول بھی دکھائیں
+  $('sl').textContent=fmt(currentPrice*.99,8);
+  $('tp').textContent=fmt(currentPrice*1.02,8);
+  $('tradePrice').value=currentPrice;
+  updateTradeDecision('NO TRADE',currentPrice);
+
+  const klines=await getKlines(symbol,interval);
+  const closes=klines.map(k=>Number(k[4])).filter(n=>Number.isFinite(n)&&n>0);
+  if(closes.length<22)throw Error('تکنیکی تجزیے کے لیے کافی کینڈل ڈیٹا نہیں ملا۔');
+
   const bars={'5m':2,'10m':3,'15m':2,'30m':2,'1h':2,'2h':2,'4h':2,'6h':2,'8h':2,'12h':2,'1d':2}[interval]||2;
   const hist=closes[Math.max(0,closes.length-1-bars)];
   const trendChange=hist?((closes[closes.length-1]-hist)/hist)*100:0;
@@ -347,26 +368,47 @@ async function loadSignal(){
   else if(trendChange< -0.05){trendLabel='DOWN TREND — نیچے کی طرف';trendClass='selltext';}
   $('trendDirection').textContent=trendLabel;$('trendDirection').className=trendClass;
   $('trendPeriod').textContent=`پچھلے ${trendLookback(interval)} • ${trendChange>=0?'+':''}${trendChange.toFixed(2)}%`;
+
   const e9=ema(closes.slice(-40),9),e21=ema(closes.slice(-60),21),rv=rsi(closes,14);
   calculateCandleProbability(e9,e21,rv,trendChange,closes);
+
   let sig='NO TRADE',cls='neutral';
   if(e9>e21&&rv>=50&&rv<70){sig='BUY';cls='buytext';}
   else if(e9<e21&&rv<=50&&rv>30){sig='SELL';cls='selltext';}
+
   updateTradeDecision(sig,currentPrice);
   $('signal').textContent=sig;$('signal').className=cls;
+
   $('entry').textContent=fmt(currentPrice,8);
-  $('sl').textContent=fmt(sig==='BUY'?currentPrice*.99:currentPrice*1.01,8);
-  $('tp').textContent=fmt(sig==='BUY'?currentPrice*1.02:currentPrice*.98,8);
+  // BUY کے لیے لانگ کے SL/TP، SELL کے لیے شارٹ کے SL/TP؛ NO TRADE میں neutral reference levels
+  if(sig==='SELL'){
+   $('sl').textContent=fmt(currentPrice*1.01,8);
+   $('tp').textContent=fmt(currentPrice*.98,8);
+  }else{
+   $('sl').textContent=fmt(currentPrice*.99,8);
+   $('tp').textContent=fmt(currentPrice*1.02,8);
+  }
+
   $('signalStatus').textContent=`${symbol.replace('USDT','/USDT')} • ${interval} • ${sig} • قیمت ہر 60 سیکنڈ بعد خود اپڈیٹ`;
   $('signalStatus').className='status '+cls;
-  $('tradePrice').value=currentPrice;
   $('refreshStatus').textContent='آخری اپڈیٹ: '+new Date().toLocaleTimeString();
   renderPortfolio();
  }catch(e){
-  $('refreshStatus').textContent='ڈیٹا حاصل نہیں ہو سکا۔ انٹرنیٹ یا Binance API چیک کریں۔';
-  $('signalStatus').textContent=e.message;
+  // قیمت مل چکی ہو تو اسے اور levels کو محفوظ رکھیں، صرف signal status میں analysis error بتائیں
+  $('refreshStatus').textContent='اپڈیٹ میں مسئلہ: '+e.message;
+  $('signalStatus').textContent='قیمت دکھائی جا رہی ہے؛ سگنل تجزیہ مکمل نہیں ہوا: '+e.message;
+  $('signalStatus').className='status neutral';
+  if(currentPrice>0){
+   $('marketPrice').textContent=fmt(currentPrice,8);
+   $('entry').textContent=fmt(currentPrice,8);
+   $('sl').textContent=fmt(currentPrice*.99,8);
+   $('tp').textContent=fmt(currentPrice*1.02,8);
+   $('tradePrice').value=currentPrice;
+   renderPortfolio();
+  }
  }
 }
+
 function persist(){localStorage.setItem('janjuaCryptoLedger',JSON.stringify(ledger));}
 function trade(){
  const symbol=$('pair').value,side=$('side').value,qty=Number($('qty').value),price=Number($('tradePrice').value);
