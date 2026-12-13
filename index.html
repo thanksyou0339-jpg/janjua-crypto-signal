@@ -95,9 +95,9 @@ th{background:#edf3f9}
 </div>
 
 <div class="card" id="topMoversCard">
-<h2>🏆 آج کے Top 5 UP پیئرز — Binance 24H</h2>
-<p class="note">24 گھنٹے میں سب سے زیادہ مثبت تبدیلی والے USDT Spot پیئرز۔ سبز = اوپر، سرخ = نیچے، زرد = تقریباً مستحکم۔ فہرست خودکار طور پر اپڈیٹ ہوگی۔</p>
-<div id="topMovers" class="top-movers"><div class="mover flat">ڈیٹا لوڈ ہو رہا ہے…</div></div>
+<h2>🏆 آج کے ٹاپ پیئرز — پاکستان کے وقت کے مطابق</h2>
+<p class="note">آج کی تاریخ کے چار حصے: 00:00–06:00، 06:00–12:00، 12:00–18:00، 18:00–24:00 (PKT)۔ ہر حصے میں سب سے زیادہ بڑھنے والے 4 پیئرز دکھائے جائیں گے۔</p>
+<div id="topMovers"><div class="mover flat">ڈیٹا لوڈ ہو رہا ہے…</div></div>
 </div>
 
 <div class="card">
@@ -211,22 +211,89 @@ function applyPairSearch(){
  });
 }
 
-function renderTopMovers(items){
+function renderTopMovers(groups){
  const host=$('topMovers');
- if(!items.length){
-  host.innerHTML='<div class="mover flat">اس وقت کوئی مثبت Top پیئر دستیاب نہیں۔</div>';
-  return;
- }
- host.innerHTML=items.map((item,index)=>{
-  const change=Number(item.change)||0;
-  const cls=change>0?'up':change<0?'down':'flat';
-  const sign=change>0?'+':'';
-  return `<div class="mover ${cls}">
-   <small>TOP ${index+1} • 24H UP</small>
-   <strong>${item.baseAsset}/USDT</strong>
-   <div class="change">${sign}${change.toFixed(2)}%</div>
-  </div>`;
+ host.innerHTML=groups.map(group=>{
+  let cards='';
+  if(!group.items.length){
+   cards='<div class="mover flat">اس وقت ڈیٹا دستیاب نہیں / یہ وقت ابھی شروع نہیں ہوا۔</div>';
+  }else{
+   cards=group.items.map((item,index)=>{
+    const change=Number(item.change)||0;
+    const cls=change>0?'up':change<0?'down':'flat';
+    const sign=change>0?'+':'';
+    return `<div class="mover ${cls}">
+     <small>TOP ${index+1} • ${group.label}</small>
+     <strong>${item.baseAsset}/USDT</strong>
+     <div class="change">${sign}${change.toFixed(2)}%</div>
+    </div>`;
+   }).join('');
+  }
+  return `<section style="margin:12px 0">
+   <h3 style="font-size:15px;color:#183b63;margin:0 0 8px">${group.label} (پاکستانی وقت)</h3>
+   <div class="top-movers">${cards}</div>
+  </section>`;
  }).join('');
+}
+
+function pktSegmentWindows(){
+ const now=Date.now();
+ const dayMs=86400000,offset=5*3600000;
+ const pktNow=now+offset;
+ const pktMidnight=Math.floor(pktNow/dayMs)*dayMs-offset;
+ const hours=[0,6,12,18];
+ const labels=['رات 12 سے صبح 6 بجے (00:00–06:00)','صبح 6 سے دوپہر 12 بجے (06:00–12:00)','دوپہر 12 سے شام 6 بجے (12:00–18:00)','شام 6 سے رات 12 بجے (18:00–24:00)'];
+ return hours.map((hour,i)=>{
+  const start=pktMidnight+hour*3600000;
+  const end=start+6*3600000;
+  const effectiveEnd=Math.min(end,now);
+  return {start,end,effectiveEnd,label:labels[i],isFuture:start>now,complete:now>=end};
+ });
+}
+
+async function fetchSegmentPerformance(symbol,windows){
+ const url=`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=1h&limit=30`;
+ const response=await fetch(url);
+ if(!response.ok)throw Error('segment kline fetch failed');
+ const candles=await response.json();
+ return windows.map(w=>{
+  if(w.isFuture||w.effectiveEnd<=w.start)return null;
+  const selected=candles.filter(k=>Number(k[0])>=w.start&&Number(k[0])<w.effectiveEnd);
+  if(!selected.length)return null;
+  const startPrice=Number(selected[0][1]);
+  const endPrice=Number(selected[selected.length-1][4]);
+  if(!(startPrice>0&&endPrice>0))return null;
+  return ((endPrice-startPrice)/startPrice)*100;
+ });
+}
+
+async function buildPktTopPairs(valid,tickerMap){
+ const windows=pktSegmentWindows();
+ // API load مناسب رکھنے کے لیے 24h quote volume کے لحاظ سے 80 فعال USDT پیئرز کی 1h candles چیک کی جاتی ہیں
+ const candidates=valid.map(s=>({
+  symbol:s.symbol,baseAsset:s.baseAsset,
+  quoteVolume:Number(tickerMap.get(s.symbol)?.quoteVolume||0)
+ })).filter(s=>tickerMap.has(s.symbol)&&s.quoteVolume>0)
+  .sort((a,b)=>b.quoteVolume-a.quoteVolume).slice(0,80);
+
+ const ranks=windows.map(()=>[]);
+ let cursor=0;
+ const worker=async()=>{
+  while(cursor<candidates.length){
+   const item=candidates[cursor++];
+   try{
+    const changes=await fetchSegmentPerformance(item.symbol,windows);
+    changes.forEach((change,i)=>{
+     if(change!==null&&Number.isFinite(change))ranks[i].push({...item,change});
+    });
+   }catch(e){/* ایک پیئر کا ڈیٹا نہ ملے تو باقی جاری رہیں */}
+  }
+ };
+ await Promise.all(Array.from({length:8},()=>worker()));
+ return windows.map((w,i)=>({
+  label:w.label,
+  items:ranks[i].filter(x=>x.change>0).sort((a,b)=>b.change-a.change).slice(0,4)
+ }));
 }
 
 async function loadPairs(){
@@ -246,10 +313,9 @@ async function loadPairs(){
   // Dropdown: percentage change کے لحاظ سے Top 20 پیئرز
   const top20=ranked.slice().sort((a,b)=>b.change-a.change).slice(0,20);
 
-  // الگ پینل: صرف مثبت 24H تبدیلی والے Top 5 (زیادہ سے زیادہ 5)
-  const topMovers=ranked.filter(s=>s.change>0)
-   .sort((a,b)=>b.change-a.change).slice(0,5);
-  renderTopMovers(topMovers);
+  // آج کے PKT چار چھ گھنٹے کے حصوں میں ٹاپ 4 مثبت پیئرز
+  const pktTopGroups=await buildPktTopPairs(valid,tickerMap);
+  renderTopMovers(pktTopGroups);
 
   const topSet=new Set(top20.map(s=>s.symbol));
   const remaining=valid.filter(s=>!topSet.has(s.symbol)).sort((a,b)=>a.baseAsset.localeCompare(b.baseAsset));
