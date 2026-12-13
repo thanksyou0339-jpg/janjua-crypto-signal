@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JANJUA CRYPTO SIGNAL PRO</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:14px;background:#f2f5f8;color:#17202a;font-family:Arial,sans-serif}
@@ -48,44 +46,16 @@ th{background:#edf3f9}
 .trend-card strong{font-size:17px}
 #pair optgroup{font-weight:bold}
 #pair option{font-weight:normal;padding:5px}
-
-/* فیصدی UP / DOWN / SIDEWAYS کو ایک لائن میں مختصر رکھنا */
-.probability-stats{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:5px;
-}
-
-.probability-stats .stat{
- padding:7px 3px;
- min-width:0;
-}
-
-.probability-stats small{
- font-size:10px;
- line-height:1.3;
-}
-
-.probability-stats strong{
- font-size:16px;
-}
-
-#pairSearch{
- margin-bottom:7px;
-}
-
-@media(max-width:480px){
- .trend-boxes{grid-template-columns:1fr}
- .probability-stats{
-  grid-template-columns:repeat(3,minmax(0,1fr));
- }
-}
+.probability-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.probability-stats .stat{padding:7px 3px;min-width:0}
+.probability-stats small{font-size:10px;line-height:1.3}
+.probability-stats strong{font-size:16px}
+#pairSearch{margin-bottom:7px}
+@media(max-width:480px){.trend-boxes{grid-template-columns:1fr}.probability-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
-
 <div class="header">
 <h1>JANJUA CRYPTO SIGNAL PRO</h1>
 <div class="sub">Binance Live Price • Signal Analysis • Portfolio USDT / PKR</div>
@@ -93,174 +63,86 @@ th{background:#edf3f9}
 
 <div class="card">
 <h2>مارکیٹ اور سگنل سیٹنگ</h2>
-
 <div class="grid">
 <div>
 <label for="pairSearch">پیئر تلاش کریں</label>
 <input id="pairSearch" type="search" placeholder="🔍 BTC، ETH، SOL لکھیں">
-
 <label for="pair">کرپٹو پیئر منتخب کریں</label>
-<select id="pair">
-<option value="BTCUSDT">BTC/USDT</option>
-</select>
+<select id="pair"><option value="BTCUSDT">BTC/USDT</option></select>
 </div>
-
 <div>
 <label for="interval">ٹائم فریم</label>
 <select id="interval">
-<option value="5m">5 منٹ</option>
-<option value="10m">10 منٹ</option>
-<option value="15m">15 منٹ</option>
-<option value="30m">30 منٹ</option>
-<option value="1h">1 گھنٹہ</option>
-<option value="2h">2 گھنٹے</option>
-<option value="4h">4 گھنٹے</option>
-<option value="6h">6 گھنٹے</option>
-<option value="8h">8 گھنٹے</option>
-<option value="12h">12 گھنٹے</option>
-<option value="1d">1 دن</option>
+<option value="5m">5 منٹ</option><option value="10m">10 منٹ</option><option value="15m">15 منٹ</option>
+<option value="30m">30 منٹ</option><option value="1h">1 گھنٹہ</option><option value="2h">2 گھنٹے</option>
+<option value="4h">4 گھنٹے</option><option value="6h">6 گھنٹے</option><option value="8h">8 گھنٹے</option>
+<option value="12h">12 گھنٹے</option><option value="1d">1 دن</option>
 </select>
 </div>
-
-<div>
-<label for="pkrRate">1 USDT کی PKR ویلیو</label>
-<input id="pkrRate" type="number" value="280" min="1" step="0.01">
+<div><label for="pkrRate">1 USDT کی PKR ویلیو</label><input id="pkrRate" type="number" value="280" min="1" step="0.01"></div>
+<div><label for="fee">ٹرانزیکشن فیس (%)</label><input id="fee" type="number" value="0.1" min="0" step="0.01"></div>
 </div>
-
-<div>
-<label for="fee">ٹرانزیکشن فیس (%)</label>
-<input id="fee" type="number" value="0.1" min="0" step="0.01">
-</div>
-</div>
-
 <button id="refreshBtn">ابھی قیمت اور سگنل اپڈیٹ کریں</button>
 <div id="refreshStatus">خودکار اپڈیٹ ہر 60 سیکنڈ بعد فعال ہے۔</div>
 </div>
 
 <div class="card">
 <h2>منتخب پیئر کی موجودہ صورتحال</h2>
-
-<div class="pair-top">
-<small>منتخب پیئر</small>
-<span id="symbolText">BTC/USDT</span>
-</div>
+<div class="pair-top"><small>منتخب پیئر</small><span id="symbolText">BTC/USDT</span></div>
 
 <div class="main-values">
-<div class="stat">
-<small>موجودہ قیمت (USDT / ڈالر)</small>
-<strong id="price">—</strong>
+<div class="stat" style="background:#e8f7ed">
+<small>EXACT POINT — مارکیٹ کا درست پوائنٹ</small>
+<strong id="exactPoint" style="color:#16834a">— —</strong>
 </div>
-
-<div class="stat">
-<small>پاکستانی روپے (PKR)</small>
-<strong id="pricePKR">—</strong>
+<div class="stat" style="background:#fff8e6">
+<small>RISK MANAGEMENT — رسک مینجمنٹ</small>
+<strong id="riskManagement" style="color:#b07800">— —</strong>
 </div>
-
-<div class="stat">
-<small>سگنل</small>
-<strong id="signal">—</strong>
+<div class="stat" style="background:#e8f0ff">
+<small>TRADE BUY — ٹریڈ خریدیں</small>
+<strong id="tradeBuy" style="color:#1769aa">— —</strong>
 </div>
 </div>
 
 <div class="trade-levels">
-<div class="stat level-entry">
-<small>Entry (داخلے کی قیمت)</small>
-<strong id="entry">—</strong>
-</div>
-
-<div class="stat level-stop">
-<small>Stop Loss (اسٹاپ لاس)</small>
-<strong id="sl">—</strong>
-</div>
-
-<div class="stat level-take">
-<small>Take Profit (منافع کی حد)</small>
-<strong id="tp">—</strong>
-</div>
+<div class="stat level-entry"><small>Entry (داخلے کی قیمت)</small><strong id="entry">—</strong></div>
+<div class="stat level-stop"><small>Stop Loss (اسٹاپ لاس)</small><strong id="sl">—</strong></div>
+<div class="stat level-take"><small>Take Profit (منافع کی حد)</small><strong id="tp">—</strong></div>
 </div>
 
 <div class="trend-boxes">
-<div class="stat trend-card">
-<small>پچھلے وقت کا رجحان (Trend)</small>
-<strong id="trendDirection">—</strong>
+<div class="stat trend-card"><small>پچھلے وقت کا رجحان (Trend)</small><strong id="trendDirection">—</strong></div>
+<div class="stat trend-card"><small>رجحان کا دورانیہ</small><strong id="trendPeriod">—</strong></div>
 </div>
 
-<div class="stat trend-card">
-<small>رجحان کا دورانیہ</small>
-<strong id="trendPeriod">—</strong>
-</div>
-</div>
-
-<!-- اگلی کینڈل کا متوقع رجحان -->
 <div class="card" style="background:#f8fbff;border:1px solid #d5e3f2;margin-top:14px">
 <h2>اگلی کینڈل کا متوقع رجحان</h2>
-
 <div class="probability-stats">
-
-<div class="stat" style="background:#e8f7ed">
-<small>UP — اوپر</small>
-<strong id="probUp" style="color:#16834a">—%</strong>
+<div class="stat" style="background:#e8f7ed"><small>UP — اوپر</small><strong id="probUp" style="color:#16834a">—%</strong></div>
+<div class="stat" style="background:#fff0f0"><small>DOWN — نیچے</small><strong id="probDown" style="color:#b83232">—%</strong></div>
+<div class="stat" style="background:#fff8e6"><small>SIDEWAYS</small><strong id="probSide" style="color:#b07800">—%</strong></div>
 </div>
-
-<div class="stat" style="background:#fff0f0">
-<small>DOWN — نیچے</small>
-<strong id="probDown" style="color:#b83232">—%</strong>
+<div class="status" id="nextCandleTrend">رجحان کا حساب ہو رہا ہے…</div>
+<p class="note">یہ فیصد EMA، RSI اور قیمت کے رجحان سے تیار کردہ تخمینہ ہے۔ یہ یقینی پیش گوئی یا حقیقی تصدیق شدہ احتمال نہیں۔</p>
 </div>
-
-<div class="stat" style="background:#fff8e6">
-<small>SIDEWAYS</small>
-<strong id="probSide" style="color:#b07800">—%</strong>
-</div>
-
-</div>
-
-<div class="status" id="nextCandleTrend">
-رجحان کا حساب ہو رہا ہے…
-</div>
-
-<p class="note">
-یہ فیصد EMA، RSI اور قیمت کے رجحان سے تیار کردہ تخمینہ ہے۔
-یہ یقینی پیش گوئی یا حقیقی تصدیق شدہ احتمال نہیں۔
-</p>
-</div>
-
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div>
-
-<p class="note">
-چارٹ اور کینڈل اسٹک شامل نہیں ہیں۔ صرف منتخب پیئر کی قیمت، سگنل اور پچھلے دورانیے کا UP/DOWN TREND دکھایا جاتا ہے۔ سگنل تکنیکی اشاروں پر مبنی ہے، مالی منافع کی ضمانت نہیں۔
-</p>
+<p class="note">چارٹ اور کینڈل اسٹک شامل نہیں ہیں۔ صرف منتخب پیئر کی صورتحال، سگنل اور رجحان دکھایا جاتا ہے۔ یہ تکنیکی اندازے ہیں، مالی منافع کی ضمانت نہیں۔</p>
 </div>
 
 <div class="card">
 <h2>BUY / SELL ٹرانزیکشن</h2>
-
 <div class="grid">
-<div>
-<label for="side">کارروائی</label>
-<select id="side">
-<option value="BUY">BUY خریدیں</option>
-<option value="SELL">SELL فروخت کریں</option>
-</select>
+<div><label for="side">کارروائی</label><select id="side"><option value="BUY">BUY خریدیں</option><option value="SELL">SELL فروخت کریں</option></select></div>
+<div><label for="qty">Quantity (coin)</label><input id="qty" type="number" min="0.00000001" step="any" placeholder="مثلاً 0.001"></div>
+<div><label for="tradePrice">قیمت (USDT) — موجودہ قیمت خود درج</label><input id="tradePrice" type="number" min="0" step="any"></div>
 </div>
-
-<div>
-<label for="qty">Quantity (coin)</label>
-<input id="qty" type="number" min="0.00000001" step="any" placeholder="مثلاً 0.001">
-</div>
-
-<div>
-<label for="tradePrice">قیمت (USDT) — موجودہ قیمت خود درج</label>
-<input id="tradePrice" type="number" min="0" step="any">
-</div>
-</div>
-
 <button class="buy" id="tradeBtn">ٹرانزیکشن محفوظ کریں</button>
 <div id="tradeMsg" class="status">BUY/SELL ریکارڈ مقامی براؤزر میں محفوظ ہوگا۔</div>
 </div>
 
 <div class="card">
 <h2>پورٹ فولیو خلاصہ</h2>
-
 <div class="stats">
 <div class="stat"><small>کل خریداری لاگت (USDT)</small><strong id="costUSDT">0.00</strong></div>
 <div class="stat"><small>موجودہ پورٹ فولیو ویلیو (USDT)</small><strong id="valueUSDT">0.00</strong></div>
@@ -273,544 +155,200 @@ th{background:#edf3f9}
 
 <div class="card">
 <h2>آپ کی موجودہ ہولڈنگز</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>پیئر</th>
-<th>Quantity</th>
-<th>اوسط خرید (USDT)</th>
-<th>موجودہ قیمت</th>
-<th>ویلیو USDT</th>
-<th>P/L USDT</th>
-<th>P/L PKR</th>
-</tr>
-</thead>
+<div class="tablewrap"><table>
+<thead><tr><th>پیئر</th><th>Quantity</th><th>اوسط خرید (USDT)</th><th>موجودہ قیمت</th><th>ویلیو USDT</th><th>P/L USDT</th><th>P/L PKR</th></tr></thead>
 <tbody id="holdings"></tbody>
-</table>
-</div>
+</table></div>
 </div>
 
 <div class="card">
 <h2>BUY / SELL ریکارڈ</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>وقت</th>
-<th>پیئر</th>
-<th>کارروائی</th>
-<th>Quantity</th>
-<th>قیمت USDT</th>
-<th>رقم USDT</th>
-<th>رقم PKR</th>
-<th>فیس USDT</th>
-</tr>
-</thead>
+<div class="tablewrap"><table>
+<thead><tr><th>وقت</th><th>پیئر</th><th>کارروائی</th><th>Quantity</th><th>قیمت USDT</th><th>رقم USDT</th><th>رقم PKR</th><th>فیس USDT</th></tr></thead>
 <tbody id="history"></tbody>
-</table>
-</div>
+</table></div>
 <button class="secondary" id="clearBtn">تمام ٹرانزیکشن ریکارڈ حذف کریں</button>
 </div>
-
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-
-const fmt=(n,d=4)=>Number(n||0).toLocaleString('en-US',{
- minimumFractionDigits:d,
- maximumFractionDigits:d
-});
-
+const fmt=(n,d=4)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 let prices={},currentPrice=0,autoTimer=null;
 let ledger=JSON.parse(localStorage.getItem('janjuaCryptoLedger')||'[]');
 
-const intervals=[
-'5m','10m','15m','30m','1h','2h','4h','6h','8h','12h','1d'
-];
-
-/* پیئر سرچ فنکشن */
 function applyPairSearch(){
  const search=$('pairSearch').value.trim().toUpperCase().replace(/\//g,'');
  const select=$('pair');
-
  Array.from(select.options).forEach(option=>{
   const optionText=option.textContent.toUpperCase().replace(/\//g,'');
-  const optionValue=option.value.toUpperCase();
-
-  option.hidden=!(
-   optionText.includes(search)||
-   optionValue.includes(search)
-  );
+  option.hidden=!(optionText.includes(search)||option.value.toUpperCase().includes(search));
  });
-
  Array.from(select.querySelectorAll('optgroup')).forEach(group=>{
-  const visible=Array.from(group.options).some(option=>!option.hidden);
-  group.hidden=!visible;
+  group.hidden=!Array.from(group.options).some(option=>!option.hidden);
  });
 }
 
 async function loadPairs(){
  try{
-  const [exchangeResponse,tickerResponse]=await Promise.all([
-   fetch('https://api.binance.com/api/v3/exchangeInfo'),
-   fetch('https://api.binance.com/api/v3/ticker/24hr')
-  ]);
-
-  if(!exchangeResponse.ok)throw new Error('Exchange list unavailable');
-  if(!tickerResponse.ok)throw new Error('24h ticker unavailable');
-
-  const exchangeData=await exchangeResponse.json();
-  const tickerData=await tickerResponse.json();
-
-  const validSymbols=exchangeData.symbols.filter(s=>
-   s.status==='TRADING'&&
-   s.isSpotTradingAllowed===true&&
-   s.quoteAsset==='USDT'
-  );
-
-  const validSymbolSet=new Set(validSymbols.map(s=>s.symbol));
-
-  const tickerMap=new Map(
-   tickerData
-   .filter(t=>validSymbolSet.has(t.symbol))
-   .map(t=>[t.symbol,t])
-  );
-
-  const top20=validSymbols
-   .map(s=>{
-    const ticker=tickerMap.get(s.symbol);
-    return{
-     symbol:s.symbol,
-     baseAsset:s.baseAsset,
-     change:Number(ticker?.priceChangePercent||0)
-    };
-   })
-   .sort((a,b)=>b.change-a.change)
-   .slice(0,20);
-
-  const topSymbols=new Set(top20.map(s=>s.symbol));
-
-  const remaining=validSymbols
-   .filter(s=>!topSymbols.has(s.symbol))
-   .sort((a,b)=>a.baseAsset.localeCompare(b.baseAsset));
-
-  const oldSelected=$('pair').value;
-
-  let html='';
-
-  html+='<optgroup label="🏆 TODAY TOP 20 PAIRS — 24H">';
-
-  top20.forEach(s=>{
-   html+=`<option value="${s.symbol}">${s.baseAsset}/USDT</option>`;
-  });
-
+  const [er,tr]=await Promise.all([fetch('https://api.binance.com/api/v3/exchangeInfo'),fetch('https://api.binance.com/api/v3/ticker/24hr')]);
+  if(!er.ok||!tr.ok)throw Error('Pair API unavailable');
+  const exchangeData=await er.json(),tickerData=await tr.json();
+  const valid=exchangeData.symbols.filter(s=>s.status==='TRADING'&&s.isSpotTradingAllowed===true&&s.quoteAsset==='USDT');
+  const validSet=new Set(valid.map(s=>s.symbol));
+  const tickerMap=new Map(tickerData.filter(t=>validSet.has(t.symbol)).map(t=>[t.symbol,t]));
+  const top20=valid.map(s=>({symbol:s.symbol,baseAsset:s.baseAsset,change:Number(tickerMap.get(s.symbol)?.priceChangePercent||0)})).sort((a,b)=>b.change-a.change).slice(0,20);
+  const topSet=new Set(top20.map(s=>s.symbol));
+  const remaining=valid.filter(s=>!topSet.has(s.symbol)).sort((a,b)=>a.baseAsset.localeCompare(b.baseAsset));
+  const old=$('pair').value;
+  let html='<optgroup label="🏆 TOP 20 — 24H CHANGE">';
+  top20.forEach(s=>html+=`<option value="${s.symbol}">${s.baseAsset}/USDT</option>`);
+  html+='</optgroup><optgroup label="باقی تمام پیئرز">';
+  remaining.forEach(s=>html+=`<option value="${s.symbol}">${s.baseAsset}/USDT</option>`);
   html+='</optgroup>';
-
-  html+='<optgroup label="──────── باقی تمام پیئرز ────────">';
-
-  remaining.forEach(s=>{
-   html+=`<option value="${s.symbol}">${s.baseAsset}/USDT</option>`;
-  });
-
-  html+='</optgroup>';
-
   $('pair').innerHTML=html;
-
-  if(validSymbolSet.has(oldSelected)){
-   $('pair').value=oldSelected;
-  }else{
-   $('pair').value='BTCUSDT';
-  }
-
-  /* سرچ کو تازہ پیئر لسٹ پر بھی لاگو کریں */
+  $('pair').value=validSet.has(old)?old:(validSet.has('BTCUSDT')?'BTCUSDT':valid[0]?.symbol||'BTCUSDT');
   applyPairSearch();
-
  }catch(e){
-  console.warn('Pair list error:',e);
-
-  if(!$('pair').options.length){
-   $('pair').innerHTML='<option value="BTCUSDT">BTC/USDT</option>';
-  }
-
+  console.warn(e);
+  if(!$('pair').options.length)$('pair').innerHTML='<option value="BTCUSDT">BTC/USDT</option>';
   applyPairSearch();
-
-  $('refreshStatus').textContent=
-   'پیئر لسٹ اپڈیٹ نہیں ہو سکی۔ انٹرنیٹ چیک کریں۔';
+  $('refreshStatus').textContent='پیئر لسٹ اپڈیٹ نہیں ہو سکی۔ انٹرنیٹ چیک کریں۔';
  }
 }
 
 async function getKlines(symbol,interval){
- const url=
-  `https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&limit=100`;
-
- const r=await fetch(url);
-
- if(!r.ok)throw new Error('Kline data failed');
-
- return await r.json();
+ const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&limit=100`);
+ if(!r.ok)throw Error('Kline data failed');
+ return r.json();
 }
-
 function ema(values,period){
- const k=2/(period+1);
- let result=values[0];
-
- for(let i=1;i<values.length;i++){
-  result=values[i]*k+result*(1-k);
- }
-
+ const k=2/(period+1);let result=values[0];
+ for(let i=1;i<values.length;i++)result=values[i]*k+result*(1-k);
  return result;
 }
-
 function rsi(values,period=14){
  if(values.length<=period)return 50;
-
  let gains=0,losses=0;
-
- for(let i=values.length-period;i<values.length;i++){
-  const diff=values[i]-values[i-1];
-
-  if(diff>=0)gains+=diff;
-  else losses-=diff;
- }
-
+ for(let i=values.length-period;i<values.length;i++){const diff=values[i]-values[i-1];if(diff>=0)gains+=diff;else losses-=diff;}
  if(losses===0)return 100;
-
  const rs=(gains/period)/(losses/period);
-
  return 100-(100/(1+rs));
 }
-
 function trendLookback(interval){
- const barsByInterval={
-  '5m':2,'10m':3,'15m':2,'30m':2,
-  '1h':2,'2h':2,'4h':2,'6h':2,
-  '8h':2,'12h':2,'1d':2
- };
-
- const bars=barsByInterval[interval]||2;
-
- const minutes={
-  '5m':5,'10m':10,'15m':15,'30m':30,
-  '1h':60,'2h':120,'4h':240,'6h':360,
-  '8h':480,'12h':720,'1d':1440
- }[interval]||5;
-
+ const bars={'5m':2,'10m':3,'15m':2,'30m':2,'1h':2,'2h':2,'4h':2,'6h':2,'8h':2,'12h':2,'1d':2}[interval]||2;
+ const minutes={'5m':5,'10m':10,'15m':15,'30m':30,'1h':60,'2h':120,'4h':240,'6h':360,'8h':480,'12h':720,'1d':1440}[interval]||5;
  const total=bars*minutes;
-
  if(total%1440===0)return `${total/1440} دن`;
  if(total%60===0)return `${total/60} گھنٹے`;
-
  return `${total} منٹ`;
 }
-
-/* UP / DOWN / SIDEWAYS فیصدی اندازہ */
 function calculateCandleProbability(e9,e21,rv,trendChange,closes){
-
- let upScore=0;
- let downScore=0;
- let sideScore=0;
-
- if(e9>e21){
-  upScore+=3;
- }else if(e9<e21){
-  downScore+=3;
- }else{
-  sideScore+=3;
- }
-
- if(rv>=55&&rv<70){
-  upScore+=2;
- }else if(rv>30&&rv<=45){
-  downScore+=2;
- }else if(rv>=45&&rv<=55){
-  sideScore+=2;
- }
-
- if(trendChange>0.05){
-  upScore+=2;
- }else if(trendChange< -0.05){
-  downScore+=2;
- }else{
-  sideScore+=2;
- }
-
- const last=closes[closes.length-1];
- const previous=closes[closes.length-2];
-
- if(last>previous){
-  upScore+=1;
- }else if(last<previous){
-  downScore+=1;
- }else{
-  sideScore+=1;
- }
-
+ let upScore=0,downScore=0,sideScore=0;
+ if(e9>e21)upScore+=3;else if(e9<e21)downScore+=3;else sideScore+=3;
+ if(rv>=55&&rv<70)upScore+=2;else if(rv>30&&rv<=45)downScore+=2;else if(rv>=45&&rv<=55)sideScore+=2;
+ if(trendChange>0.05)upScore+=2;else if(trendChange< -0.05)downScore+=2;else sideScore+=2;
+ const last=closes[closes.length-1],previous=closes[closes.length-2];
+ if(last>previous)upScore+=1;else if(last<previous)downScore+=1;else sideScore+=1;
  const total=upScore+downScore+sideScore;
+ const up=Math.round(upScore/total*100),down=Math.round(downScore/total*100),side=100-up-down;
+ $('probUp').textContent=up+'%';$('probDown').textContent=down+'%';$('probSide').textContent=side+'%';
+ let text='SIDEWAYS — سائیڈ وے رجحان';
+ if(up>down&&up>side)text='UP — اوپر جانے کا رجحان زیادہ';
+ else if(down>up&&down>side)text='DOWN — نیچے جانے کا رجحان زیادہ';
+ $('nextCandleTrend').textContent=text+' | اندازاً '+Math.max(up,down,side)+'%';
+}
 
- let up=Math.round((upScore/total)*100);
- let down=Math.round((downScore/total)*100);
- let side=100-up-down;
+/* تین فیصلوں میں سے صرف ایک باکس فعال */
+function updateTradeDecision(sig,price){
+ $('exactPoint').textContent='— —';
+ $('riskManagement').textContent='— —';
+ $('tradeBuy').textContent='— —';
+ $('exactPoint').style.color='#647384';
+ $('riskManagement').style.color='#647384';
+ $('tradeBuy').style.color='#647384';
 
- $('probUp').textContent=up+'%';
- $('probDown').textContent=down+'%';
- $('probSide').textContent=side+'%';
-
- let trendText='SIDEWAYS — سائیڈ وے رجحان';
-
- if(up>down&&up>side){
-  trendText='UP — اوپر جانے کا رجحان زیادہ';
+ if(sig==='BUY'){
+  $('tradeBuy').textContent='BUY — ٹریڈ خریدیں';
+  $('tradeBuy').style.color='#16834a';
+ }else if(sig==='SELL'){
+  $('riskManagement').textContent='RISK MANAGEMENT — SL: '+fmt(price*1.01,8)+' | TP: '+fmt(price*.98,8);
+  $('riskManagement').style.color='#b07800';
+ }else{
+  $('exactPoint').textContent='EXACT POINT — انٹری: '+fmt(price,8);
+  $('exactPoint').style.color='#1769aa';
  }
- else if(down>up&&down>side){
-  trendText='DOWN — نیچے جانے کا رجحان زیادہ';
- }
-
- $('nextCandleTrend').textContent=
- trendText+' | اندازاً '+Math.max(up,down,side)+'%';
 }
 
 async function loadSignal(){
- const symbol=$('pair').value;
- const interval=$('interval').value;
- const rate=Number($('pkrRate').value)||0;
-
+ const symbol=$('pair').value,interval=$('interval').value,rate=Number($('pkrRate').value)||0;
  $('symbolText').textContent=symbol.replace('USDT','/USDT');
  $('refreshStatus').textContent='ڈیٹا اپڈیٹ ہو رہا ہے…';
-
  try{
   const [ticker,klines]=await Promise.all([
-   fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`)
-   .then(r=>{
-    if(!r.ok)throw Error('Price API error');
-    return r.json();
-   }),
-
+   fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`).then(r=>{if(!r.ok)throw Error('Price API error');return r.json();}),
    getKlines(symbol,interval)
   ]);
-
-  currentPrice=Number(ticker.price);
-  prices[symbol]=currentPrice;
-
+  currentPrice=Number(ticker.price);prices[symbol]=currentPrice;
   const closes=klines.map(k=>Number(k[4]));
-
-  const barsByInterval={
-   '5m':2,'10m':3,'15m':2,'30m':2,
-   '1h':2,'2h':2,'4h':2,'6h':2,
-   '8h':2,'12h':2,'1d':2
-  };
-
-  const lookbackBars=barsByInterval[interval]||2;
-
-  const historicalClose=
-   closes[Math.max(0,closes.length-1-lookbackBars)];
-
-  const trendChange=historicalClose?
-   ((closes[closes.length-1]-historicalClose)/historicalClose)*100:0;
-
-  let trendLabel='سائیڈ وے / واضح رجحان نہیں';
-  let trendClass='neutral';
-
-  if(trendChange>0.05){
-   trendLabel='UP TREND — اوپر کی طرف';
-   trendClass='buytext';
-  }
-  else if(trendChange< -0.05){
-   trendLabel='DOWN TREND — نیچے کی طرف';
-   trendClass='selltext';
-  }
-
-  $('trendDirection').textContent=trendLabel;
-  $('trendDirection').className=trendClass;
-
-  $('trendPeriod').textContent=
-   `پچھلے ${trendLookback(interval)} • ${trendChange>=0?'+':''}${trendChange.toFixed(2)}%`;
-
-  const e9=ema(closes.slice(-40),9);
-  const e21=ema(closes.slice(-60),21);
-  const rv=rsi(closes,14);
-
-  calculateCandleProbability(
-   e9,
-   e21,
-   rv,
-   trendChange,
-   closes
-  );
-
+  const bars={'5m':2,'10m':3,'15m':2,'30m':2,'1h':2,'2h':2,'4h':2,'6h':2,'8h':2,'12h':2,'1d':2}[interval]||2;
+  const hist=closes[Math.max(0,closes.length-1-bars)];
+  const trendChange=hist?((closes[closes.length-1]-hist)/hist)*100:0;
+  let trendLabel='سائیڈ وے / واضح رجحان نہیں',trendClass='neutral';
+  if(trendChange>0.05){trendLabel='UP TREND — اوپر کی طرف';trendClass='buytext';}
+  else if(trendChange< -0.05){trendLabel='DOWN TREND — نیچے کی طرف';trendClass='selltext';}
+  $('trendDirection').textContent=trendLabel;$('trendDirection').className=trendClass;
+  $('trendPeriod').textContent=`پچھلے ${trendLookback(interval)} • ${trendChange>=0?'+':''}${trendChange.toFixed(2)}%`;
+  const e9=ema(closes.slice(-40),9),e21=ema(closes.slice(-60),21),rv=rsi(closes,14);
+  calculateCandleProbability(e9,e21,rv,trendChange,closes);
   let sig='NO TRADE',cls='neutral';
-
-  if(e9>e21&&rv>=50&&rv<70){
-   sig='BUY';
-   cls='buytext';
-  }
-  else if(e9<e21&&rv<=50&&rv>30){
-   sig='SELL';
-   cls='selltext';
-  }
-
-  $('price').textContent=fmt(currentPrice,8);
-  $('pricePKR').textContent=fmt(currentPrice*rate,2);
-
-  $('signal').textContent=sig;
-  $('signal').className=cls;
-
+  if(e9>e21&&rv>=50&&rv<70){sig='BUY';cls='buytext';}
+  else if(e9<e21&&rv<=50&&rv>30){sig='SELL';cls='selltext';}
+  updateTradeDecision(sig,currentPrice);
+  $('signal').textContent=sig;$('signal').className=cls;
   $('entry').textContent=fmt(currentPrice,8);
-
-  $('sl').textContent=fmt(
-   sig==='BUY'?currentPrice*.99:currentPrice*1.01,8
-  );
-
-  $('tp').textContent=fmt(
-   sig==='BUY'?currentPrice*1.02:currentPrice*.98,8
-  );
-
-  $('signalStatus').textContent=
-   `${symbol.replace('USDT','/USDT')} • ${interval} • ${sig} • قیمت ہر 60 سیکنڈ بعد خود اپڈیٹ`;
-
+  $('sl').textContent=fmt(sig==='BUY'?currentPrice*.99:currentPrice*1.01,8);
+  $('tp').textContent=fmt(sig==='BUY'?currentPrice*1.02:currentPrice*.98,8);
+  $('signalStatus').textContent=`${symbol.replace('USDT','/USDT')} • ${interval} • ${sig} • قیمت ہر 60 سیکنڈ بعد خود اپڈیٹ`;
   $('signalStatus').className='status '+cls;
-
   $('tradePrice').value=currentPrice;
-
-  $('refreshStatus').textContent=
-   'آخری اپڈیٹ: '+new Date().toLocaleTimeString();
-
+  $('refreshStatus').textContent='آخری اپڈیٹ: '+new Date().toLocaleTimeString();
   renderPortfolio();
-
  }catch(e){
-  $('refreshStatus').textContent=
-   'ڈیٹا حاصل نہیں ہو سکا۔ انٹرنیٹ یا Binance API چیک کریں۔';
-
+  $('refreshStatus').textContent='ڈیٹا حاصل نہیں ہو سکا۔ انٹرنیٹ یا Binance API چیک کریں۔';
   $('signalStatus').textContent=e.message;
  }
 }
-
-function persist(){
- localStorage.setItem('janjuaCryptoLedger',JSON.stringify(ledger));
-}
-
+function persist(){localStorage.setItem('janjuaCryptoLedger',JSON.stringify(ledger));}
 function trade(){
- const symbol=$('pair').value;
- const side=$('side').value;
- const qty=Number($('qty').value);
- const price=Number($('tradePrice').value);
- const feeRate=(Number($('fee').value)||0)/100;
- const rate=Number($('pkrRate').value)||0;
-
- if(!(qty>0&&price>0)){
-  $('tradeMsg').textContent='Quantity اور قیمت درست درج کریں۔';
-  return;
- }
-
- const owned=
-  ledger.filter(t=>t.symbol===symbol&&t.side==='BUY')
-  .reduce((s,t)=>s+t.qty,0)
-  -
-  ledger.filter(t=>t.symbol===symbol&&t.side==='SELL')
-  .reduce((s,t)=>s+t.qty,0);
-
- if(side==='SELL'&&qty>owned+1e-10){
-  $('tradeMsg').textContent=
-   `آپ کے پاس فروخت کے لیے صرف ${fmt(owned,8)} coin موجود ہے۔`;
-  return;
- }
-
- ledger.push({
-  id:Date.now(),
-  time:new Date().toISOString(),
-  symbol,
-  side,
-  qty,
-  price,
-  amount:qty*price,
-  fee:qty*price*feeRate,
-  pkr:qty*price*rate,
-  rate
- });
-
- persist();
-
- $('qty').value='';
- $('tradeMsg').textContent='ٹرانزیکشن محفوظ ہو گئی۔';
-
- renderPortfolio();
+ const symbol=$('pair').value,side=$('side').value,qty=Number($('qty').value),price=Number($('tradePrice').value);
+ const feeRate=(Number($('fee').value)||0)/100,rate=Number($('pkrRate').value)||0;
+ if(!(qty>0&&price>0)){$('tradeMsg').textContent='Quantity اور قیمت درست درج کریں۔';return;}
+ const owned=ledger.filter(t=>t.symbol===symbol&&t.side==='BUY').reduce((s,t)=>s+t.qty,0)-ledger.filter(t=>t.symbol===symbol&&t.side==='SELL').reduce((s,t)=>s+t.qty,0);
+ if(side==='SELL'&&qty>owned+1e-10){$('tradeMsg').textContent=`آپ کے پاس فروخت کے لیے صرف ${fmt(owned,8)} coin موجود ہے۔`;return;}
+ ledger.push({id:Date.now(),time:new Date().toISOString(),symbol,side,qty,price,amount:qty*price,fee:qty*price*feeRate,pkr:qty*price*rate,rate});
+ persist();$('qty').value='';$('tradeMsg').textContent='ٹرانزیکشن محفوظ ہو گئی۔';renderPortfolio();
 }
-
 function renderPortfolio(){
- const rate=Number($('pkrRate').value)||0;
- const symbols=[...new Set(ledger.map(t=>t.symbol))];
-
+ const rate=Number($('pkrRate').value)||0,symbols=[...new Set(ledger.map(t=>t.symbol))];
  let cost=0,value=0,unreal=0,real=0,rows='';
-
  symbols.forEach(symbol=>{
-  const buys=ledger.filter(t=>t.symbol===symbol&&t.side==='BUY');
-  const sells=ledger.filter(t=>t.symbol===symbol&&t.side==='SELL');
-
-  let qty=
-   buys.reduce((s,t)=>s+t.qty,0)-
-   sells.reduce((s,t)=>s+t.qty,0);
-
-  let buyCost=buys.reduce((s,t)=>s+t.amount+t.fee,0);
-
-  let sellProceeds=sells.reduce((s,t)=>s+t.amount-t.fee,0);
-
-  let avg=buys.length?
-   buyCost/buys.reduce((s,t)=>s+t.qty,0):0;
-
-  let cur=prices[symbol]||
-   (symbol===$('pair').value?currentPrice:buys.at(-1)?.price||0);
-
-  let c=Math.max(0,qty)*avg;
-  let v=Math.max(0,qty)*cur;
-  let p=v-c;
-
-  cost+=c;
-  value+=v;
-  unreal+=p;
-
+  const buys=ledger.filter(t=>t.symbol===symbol&&t.side==='BUY'),sells=ledger.filter(t=>t.symbol===symbol&&t.side==='SELL');
+  let qty=buys.reduce((s,t)=>s+t.qty,0)-sells.reduce((s,t)=>s+t.qty,0);
+  let buyCost=buys.reduce((s,t)=>s+t.amount+t.fee,0),sellProceeds=sells.reduce((s,t)=>s+t.amount-t.fee,0);
+  let avg=buys.length?buyCost/buys.reduce((s,t)=>s+t.qty,0):0;
+  let cur=prices[symbol]||(symbol===$('pair').value?currentPrice:buys.at(-1)?.price||0);
+  let c=Math.max(0,qty)*avg,v=Math.max(0,qty)*cur,p=v-c;
+  cost+=c;value+=v;unreal+=p;
   real+=sellProceeds-sells.reduce((s,t)=>s+t.qty*avg,0);
-
-  rows+=`<tr>
-   <td>${symbol.replace('USDT','/USDT')}</td>
-   <td>${fmt(Math.max(0,qty),8)}</td>
-   <td>${fmt(avg,8)}</td>
-   <td>${fmt(cur,8)}</td>
-   <td>${fmt(v,2)}</td>
-   <td>${fmt(p,2)}</td>
-   <td>${fmt(p*rate,2)}</td>
-  </tr>`;
+  rows+=`<tr><td>${symbol.replace('USDT','/USDT')}</td><td>${fmt(Math.max(0,qty),8)}</td><td>${fmt(avg,8)}</td><td>${fmt(cur,8)}</td><td>${fmt(v,2)}</td><td>${fmt(p,2)}</td><td>${fmt(p*rate,2)}</td></tr>`;
  });
-
- $('costUSDT').textContent=fmt(cost,2);
- $('valueUSDT').textContent=fmt(value,2);
- $('unrealUSDT').textContent=fmt(unreal,2);
-
- $('valuePKR').textContent=fmt(value*rate,2);
- $('realUSDT').textContent=fmt(real,2);
- $('realPKR').textContent=fmt(real*rate,2);
-
- $('holdings').innerHTML=
-  rows||'<tr><td colspan="7">ابھی کوئی ہولڈنگ نہیں</td></tr>';
-
- $('history').innerHTML=
-  ledger.slice().reverse().map(t=>`<tr>
-   <td>${new Date(t.time).toLocaleString()}</td>
-   <td>${t.symbol.replace('USDT','/USDT')}</td>
-   <td>${t.side}</td>
-   <td>${fmt(t.qty,8)}</td>
-   <td>${fmt(t.price,8)}</td>
-   <td>${fmt(t.amount,2)}</td>
-   <td>${fmt(t.pkr,2)}</td>
-   <td>${fmt(t.fee,4)}</td>
-  </tr>`).join('')||
-  '<tr><td colspan="8">ابھی کوئی ریکارڈ نہیں</td></tr>';
+ $('costUSDT').textContent=fmt(cost,2);$('valueUSDT').textContent=fmt(value,2);$('unrealUSDT').textContent=fmt(unreal,2);
+ $('valuePKR').textContent=fmt(value*rate,2);$('realUSDT').textContent=fmt(real,2);$('realPKR').textContent=fmt(real*rate,2);
+ $('holdings').innerHTML=rows||'<tr><td colspan="7">ابھی کوئی ہولڈنگ نہیں</td></tr>';
+ $('history').innerHTML=ledger.slice().reverse().map(t=>`<tr><td>${new Date(t.time).toLocaleString()}</td><td>${t.symbol.replace('USDT','/USDT')}</td><td>${t.side}</td><td>${fmt(t.qty,8)}</td><td>${fmt(t.price,8)}</td><td>${fmt(t.amount,2)}</td><td>${fmt(t.pkr,2)}</td><td>${fmt(t.fee,4)}</td></tr>`).join('')||'<tr><td colspan="8">ابھی کوئی ریکارڈ نہیں</td></tr>';
 }
-
-async function refreshAll(){
- await loadPairs();
- await loadSignal();
-}
-
+async function refreshAll(){await loadPairs();await loadSignal();}
 $('pairSearch').addEventListener('input',applyPairSearch);
 $('pair').addEventListener('change',loadSignal);
 $('interval').addEventListener('change',loadSignal);
@@ -818,20 +356,9 @@ $('pkrRate').addEventListener('change',renderPortfolio);
 $('fee').addEventListener('change',()=>{});
 $('refreshBtn').addEventListener('click',refreshAll);
 $('tradeBtn').addEventListener('click',trade);
-
-$('clearBtn').addEventListener('click',()=>{
- if(confirm('کیا آپ واقعی تمام BUY/SELL ریکارڈ حذف کرنا چاہتے ہیں؟')){
-  ledger=[];
-  persist();
-  renderPortfolio();
-  $('tradeMsg').textContent='تمام ریکارڈ حذف کر دیا گیا۔';
- }
-});
-
+$('clearBtn').addEventListener('click',()=>{if(confirm('کیا آپ واقعی تمام BUY/SELL ریکارڈ حذف کرنا چاہتے ہیں؟')){ledger=[];persist();renderPortfolio();$('tradeMsg').textContent='تمام ریکارڈ حذف کر دیا گیا۔';}});
 refreshAll();
-
 autoTimer=setInterval(refreshAll,60000);
 </script>
-
 </body>
 </html>
