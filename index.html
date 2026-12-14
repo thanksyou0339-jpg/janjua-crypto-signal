@@ -20,7 +20,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:700px}th,td{p
 </head><body><div class="wrap">
 <div class="header"><h1>JANJUA CRYPTO SIGNAL PRO</h1><div class="sub">Binance Live Price • Signal Analysis • Portfolio USDT / PKR</div></div>
 <div class="card"><h2>مارکیٹ اور سگنل سیٹنگ</h2><div class="grid">
-<div><label for="pairSearch">پیئر تلاش کریں</label><input id="pairSearch" type="search" placeholder="BTC، ETH، SOL"><label for="pair">کرپٹو پیئر منتخب کریں</label><select id="pair"><option value="BTCUSDT">BTC/USDT</option></select></div>
+<div><label for="pairSearch">پیئر تلاش کریں</label><input id="pairSearch" type="search" placeholder="صرف 6H UP پیئر تلاش کریں: BTC، ETH، SOL"><label for="pair">کرپٹو پیئر منتخب کریں</label><select id="pair"><option value="BTCUSDT">BTC/USDT</option></select></div>
 <div><label for="interval">سگنل ٹائم فریم</label><select id="interval"><option>5m</option><option>10m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>6h</option><option>8h</option><option>12h</option><option>1d</option></select></div>
 <div><label for="pkrRate">1 USDT کی PKR ویلیو</label><input id="pkrRate" type="number" value="280" min="1" step=".01"></div>
 <div><label for="fee">ٹرانزیکشن فیس (%)</label><input id="fee" type="number" value=".1" min="0" step=".01"></div></div>
@@ -86,7 +86,56 @@ async function loadFootprint(){
  }catch(e){$('footprintJudgment').textContent='Footprint مسئلہ: '+e.message;$('footprintJudgment').className='status neutral';$('footprintInfo').textContent='کنکشن یا Binance API کی حد چیک کریں۔';}
  finally{footprintBusy=false;}
 }
-async function loadPairs(){try{const [er,tr]=await Promise.all([fetch('https://api.binance.com/api/v3/exchangeInfo'),fetch('https://api.binance.com/api/v3/ticker/24hr')]);if(!er.ok||!tr.ok)throw Error('Binance pair API unavailable');const ex=await er.json(),ticks=await tr.json(),map=new Map(ticks.map(t=>[t.symbol,t]));const valid=ex.symbols.filter(s=>s.status==='TRADING'&&s.isSpotTradingAllowed===true&&s.quoteAsset==='USDT'&&map.has(s.symbol));const top=valid.map(s=>({s,change:Number(map.get(s.symbol).priceChangePercent||0)})).sort((a,b)=>b.change-a.change).slice(0,20);const topSet=new Set(top.map(x=>x.s.symbol));const rem=valid.filter(s=>!topSet.has(s.symbol)).sort((a,b)=>a.baseAsset.localeCompare(b.baseAsset));let old=$('pair').value,html='<optgroup label="TOP 20 — 24H CHANGE">';top.forEach(x=>html+=`<option value="${x.s.symbol}">${x.s.baseAsset}/USDT</option>`);html+='</optgroup><optgroup label="باقی تمام USDT پیئرز">';rem.forEach(s=>html+=`<option value="${s.symbol}">${s.baseAsset}/USDT</option>`);html+='</optgroup>';$('pair').innerHTML=html;$('pair').value=valid.some(s=>s.symbol===old)?old:(valid.some(s=>s.symbol==='BTCUSDT')?'BTCUSDT':valid[0]?.symbol);applyPairSearch();}catch(e){$('refreshStatus').textContent='پیئر لسٹ: '+e.message;}}
+async function loadPairs(){
+ try{
+  $('refreshStatus').textContent='گزشتہ 6 گھنٹے کے UP پیئرز چیک ہو رہے ہیں…';
+  const [er,tr]=await Promise.all([
+   fetch('https://api.binance.com/api/v3/exchangeInfo'),
+   fetch('https://api.binance.com/api/v3/ticker/24hr')
+  ]);
+  if(!er.ok||!tr.ok)throw Error('Binance pair API unavailable');
+  const ex=await er.json(),ticks=await tr.json(),map=new Map(ticks.map(t=>[t.symbol,t]));
+  const valid=ex.symbols.filter(s=>s.status==='TRADING'&&s.isSpotTradingAllowed===true&&s.quoteAsset==='USDT'&&map.has(s.symbol));
+  // High-volume candidates reduce Binance API requests while keeping a broad market scan.
+  const candidates=valid.map(s=>({s,volume:Number(map.get(s.symbol).quoteVolume||0)}))
+   .sort((a,b)=>b.volume-a.volume).slice(0,100);
+  const up=[];
+  for(let i=0;i<candidates.length;i+=10){
+   const batch=candidates.slice(i,i+10);
+   const results=await Promise.all(batch.map(async item=>{
+    try{
+     const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(item.s.symbol)}&interval=1h&limit=7`);
+     if(!r.ok)return null;
+     const k=await r.json();
+     if(!Array.isArray(k)||k.length<7)return null;
+     const start=Number(k[0][1]),end=Number(k[6][4]);
+     if(!(start>0&&end>0))return null;
+     const change=(end-start)/start*100;
+     return change>0?{symbol:item.s.symbol,base:item.s.baseAsset,change,volume:item.volume}:null;
+    }catch(e){return null;}
+   }));
+   results.forEach(x=>{if(x)up.push(x);});
+  }
+  up.sort((a,b)=>b.change-a.change);
+  const old=$('pair').value,pairSelect=$('pair');
+  pairSelect.innerHTML='';
+  if(!up.length){
+   pairSelect.innerHTML='<option value="">اس وقت 6 گھنٹے میں کوئی UP پیئر نہیں</option>';
+   $('refreshStatus').textContent='6 گھنٹے کی فلٹر فہرست میں فی الحال کوئی UP پیئر نہیں۔';
+   return;
+  }
+  const group=document.createElement('optgroup');group.label='صرف 6 HOURS UP — تیزی والے پیئرز';
+  up.forEach(x=>{
+   const o=document.createElement('option');o.value=x.symbol;
+   o.textContent=`${x.base}/USDT  ▲ +${x.change.toFixed(2)}% (6H)`;
+   group.appendChild(o);
+  });
+  pairSelect.appendChild(group);
+  pairSelect.value=up.some(x=>x.symbol===old)?old:up[0].symbol;
+  applyPairSearch();
+  $('refreshStatus').textContent=`صرف UP پیئرز دکھائے جا رہے ہیں: ${up.length} • 6 گھنٹے کی تبدیلی`;
+ }catch(e){$('refreshStatus').textContent='پیئر لسٹ مسئلہ: '+e.message;}
+}
 async function loadSignal(){
  const symbol=$('pair').value,interval=$('interval').value;$('symbolText').textContent=symbol.replace('USDT','/USDT');$('refreshStatus').textContent='منتخب پیئر اپ ڈیٹ ہو رہا ہے…';
  try{
