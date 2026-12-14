@@ -42,6 +42,18 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:700px}th,td{p
 <div class="stat" style="margin-bottom:10px"><small>موجودہ مارکیٹ ویلیو (USDT) — لائیو</small><strong id="marketPrice" style="font-size:20px;color:#1769aa">—</strong></div>
 <div class="main-values"><div class="stat" style="background:#e8f7ed"><small>EXACT POINT</small><strong id="exactPoint" class="buytext">—</strong></div><div class="stat" style="background:#fff8e6"><small>RISK MANAGEMENT</small><strong id="riskManagement" class="neutral">—</strong></div><div class="stat" style="background:#e8f0ff"><small>TRADE BUY</small><strong id="tradeBuy" style="color:#1769aa">—</strong></div></div>
 <div class="trade-levels"><div class="stat level-entry"><small>Entry</small><strong id="entry">—</strong></div><div class="stat level-stop"><small>Stop Loss</small><strong id="sl">—</strong></div><div class="stat level-take"><small>Take Profit</small><strong id="tp">—</strong></div></div>
+<div class="card" style="background:#f8fbff;border:1px solid #d5e3f2;margin-top:10px">
+<h2>مقدار کوائن کے مطابق اندازاً خالص منافع</h2>
+<div><label for="signalQty">آپ کتنے کوائن خرید/ٹریڈ کریں گے؟ (Quantity)</label><input id="signalQty" type="number" min="0" step="any" placeholder="مثلاً 0.088"></div>
+<div class="stats" style="margin-top:9px">
+<div class="stat"><small>مقدار کی Entry رقم (USDT)</small><strong id="signalEntryAmount">—</strong></div>
+<div class="stat"><small>Take Profit پر مجموعی منافع (USDT)</small><strong id="signalGrossProfit">—</strong></div>
+<div class="stat"><small>کل اندازاً کمیشن (1% خرید + 1% فروخت)</small><strong id="signalFeeAmount">—</strong></div>
+<div class="stat" style="background:#e8f7ed"><small>کمیشن کے بعد خالص منافع (PKR)</small><strong id="signalNetPKR" class="buytext">—</strong></div>
+</div>
+<div class="status neutral" id="signalProfitNote">Quantity درج کریں؛ Entry اور Take Profit کی بنیاد پر کمیشن نکال کر خالص تخمینہ آئے گا۔</div>
+<p class="note">کمیشن کا تخمینہ 1% Entry اور 1% Exit (کل 2% رقم) رکھا گیا ہے۔ اصل Binance فیس آپ کے اکاؤنٹ/فیس ٹئیر کے مطابق مختلف ہو سکتی ہے۔</p>
+</div>
 <div class="trend-boxes"><div class="stat trend-card"><small>منتخب پیئر کا رجحان</small><strong id="trendDirection">—</strong></div><div class="stat trend-card"><small>رجحان کا دورانیہ</small><strong id="trendPeriod">—</strong></div></div>
 <div class="card" style="background:#f8fbff;border:1px solid #d5e3f2;margin-top:14px"><h2>اگلی کینڈل کا متوقع رجحان</h2><div class="probability-stats"><div class="stat" style="background:#e8f7ed"><small>UP</small><strong id="probUp" class="buytext">—%</strong></div><div class="stat" style="background:#fff0f0"><small>DOWN</small><strong id="probDown" class="selltext">—%</strong></div><div class="stat" style="background:#fff8e6"><small>SIDEWAYS</small><strong id="probSide" class="neutral">—%</strong></div></div><div class="status" id="nextCandleTrend">رجحان کا حساب ہو رہا ہے…</div><p class="note">تخمینہ ہے، یقینی پیش گوئی نہیں۔</p></div>
 <div class="status" id="signalStatus">ڈیٹا لوڈ ہو رہا ہے…</div><button id="whatsappBtn" style="background:#16834a">📸 سگنل WhatsApp پر شیئر کریں</button><div class="note" id="whatsappStatus">شیئر کرنے کے لیے تصویر/پیغام تیار ہوگا۔</div></div>
@@ -136,6 +148,34 @@ async function loadPairs(){
   $('refreshStatus').textContent=`صرف UP پیئرز دکھائے جا رہے ہیں: ${up.length} • 6 گھنٹے کی تبدیلی`;
  }catch(e){$('refreshStatus').textContent='پیئر لسٹ مسئلہ: '+e.message;}
 }
+function calculateSignalProfit(){
+ const qty=Number($('signalQty').value)||0;
+ const entry=Number(($('entry').textContent||'').replace(/,/g,''))||0;
+ const tp=Number(($('tp').textContent||'').replace(/,/g,''))||0;
+ const rate=Number($('pkrRate').value)||0;
+ const side=$('tradeBuy').textContent.includes('SELL')?'SELL':'BUY';
+ if(!(qty>0&&entry>0&&tp>0&&rate>0)){
+  $('signalEntryAmount').textContent='—';
+  $('signalGrossProfit').textContent='—';
+  $('signalFeeAmount').textContent='—';
+  $('signalNetPKR').textContent='—';
+  $('signalProfitNote').textContent='Quantity درج کریں؛ Entry اور Take Profit کی بنیاد پر کمیشن نکال کر خالص تخمینہ آئے گا۔';
+  $('signalProfitNote').className='status neutral';
+  return;
+ }
+ const entryAmount=qty*entry;
+ const exitAmount=qty*tp;
+ const gross=(side==='SELL'?(entry-tp):(tp-entry))*qty;
+ const fees=(entryAmount+exitAmount)*0.01;
+ const net=gross-fees;
+ $('signalEntryAmount').textContent=fmt(entryAmount,4)+' USDT';
+ $('signalGrossProfit').textContent=fmt(gross,4)+' USDT';
+ $('signalFeeAmount').textContent=fmt(fees,4)+' USDT';
+ $('signalNetPKR').textContent=fmt(net*rate,2)+' روپے';
+ $('signalNetPKR').className=net>=0?'buytext':'selltext';
+ $('signalProfitNote').textContent=`${fmt(qty,8)} کوائن • کمیشن کے بعد اندازاً ${net>=0?'منافع':'نقصان'}: ${fmt(net*rate,2)} پاکستانی روپے۔`;
+ $('signalProfitNote').className='status '+(net>=0?'buytext':'selltext');
+}
 async function loadSignal(){
  const symbol=$('pair').value,interval=$('interval').value;$('symbolText').textContent=symbol.replace('USDT','/USDT');$('refreshStatus').textContent='منتخب پیئر اپ ڈیٹ ہو رہا ہے…';
  try{
@@ -148,7 +188,7 @@ async function loadSignal(){
   $('trendPeriod').textContent=`پچھلے ${total%1440===0?total/1440+' دن':total%60===0?total/60+' گھنٹے':total+' منٹ'} • ${change>=0?'+':''}${change.toFixed(2)}%`;
   const e9=ema(cl.slice(-40),9),e21=ema(cl.slice(-60),21),rv=rsi(cl,14);calculateProbability(e9,e21,rv,change,cl);
   let signal='NO TRADE';if(e9>e21&&rv>=50&&rv<70)signal='BUY';else if(e9<e21&&rv<=50&&rv>30)signal='SELL';
-  $('entry').textContent=fmt(currentPrice,8);$('sl').textContent=fmt(currentPrice*(signal==='SELL'?1.01:.99),8);$('tp').textContent=fmt(currentPrice*(signal==='SELL'?.98:1.02),8);
+  $('entry').textContent=fmt(currentPrice,8);$('sl').textContent=fmt(currentPrice*(signal==='SELL'?1.01:.99),8);$('tp').textContent=fmt(currentPrice*(signal==='SELL'?.98:1.02),8);calculateSignalProfit();
   $('exactPoint').textContent=signal==='BUY'?'BUY confirmation':signal==='SELL'?'SELL confirmation':'ابھی انٹری نہیں';$('riskManagement').textContent=signal==='SELL'?'SL +1% / TP -2%':signal==='BUY'?'SL -1% / TP +2%':'رسک محتاط رکھیں';$('tradeBuy').textContent=signal==='BUY'?'BUY — خریدیں':signal==='SELL'?'SELL — فروخت':'NO TRADE';
   $('signalStatus').textContent=`${symbol.replace('USDT','/USDT')} • ${interval} • ${signal} • منتخب پیئر کا سگنل`;$('signalStatus').className='status '+(signal==='BUY'?'buytext':signal==='SELL'?'selltext':'neutral');
   $('refreshStatus').textContent='آخری اپ ڈیٹ: '+new Date().toLocaleTimeString();renderPortfolio();await loadFootprint();
@@ -159,7 +199,7 @@ function trade(){const symbol=$('pair').value,side=$('side').value,qty=Number($(
 function renderPortfolio(){const rate=Number($('pkrRate').value)||0,symbols=[...new Set(ledger.map(t=>t.symbol))];let cost=0,value=0,unreal=0,real=0,rows='';symbols.forEach(symbol=>{const buys=ledger.filter(t=>t.symbol===symbol&&t.side==='BUY'),sells=ledger.filter(t=>t.symbol===symbol&&t.side==='SELL'),bq=buys.reduce((s,t)=>s+t.qty,0),sq=sells.reduce((s,t)=>s+t.qty,0),qty=bq-sq,bCost=buys.reduce((s,t)=>s+t.amount+t.fee,0),sProc=sells.reduce((s,t)=>s+t.amount-t.fee,0),avg=bq?bCost/bq:0,cur=prices[symbol]||(symbol===$('pair').value?currentPrice:buys.at(-1)?.price||0),c=Math.max(0,qty)*avg,v=Math.max(0,qty)*cur,p=v-c;cost+=c;value+=v;unreal+=p;real+=sProc-sq*avg;rows+=`<tr><td>${symbol.replace('USDT','/USDT')}</td><td>${fmt(Math.max(0,qty),8)}</td><td>${fmt(avg,8)}</td><td>${fmt(cur,8)}</td><td>${fmt(v,2)}</td><td>${fmt(p,2)}</td><td>${fmt(p*rate,2)}</td></tr>`;});$('costUSDT').textContent=fmt(cost,2);$('valueUSDT').textContent=fmt(value,2);$('unrealUSDT').textContent=fmt(unreal,2);$('valuePKR').textContent=fmt(value*rate,2);$('realUSDT').textContent=fmt(real,2);$('realPKR').textContent=fmt(real*rate,2);$('holdings').innerHTML=rows||'<tr><td colspan="7">ابھی کوئی ہولڈنگ نہیں</td></tr>';$('history').innerHTML=ledger.slice().reverse().map(t=>`<tr><td>${new Date(t.time).toLocaleString()}</td><td>${t.symbol.replace('USDT','/USDT')}</td><td>${t.side}</td><td>${fmt(t.qty,8)}</td><td>${fmt(t.price,8)}</td><td>${fmt(t.amount,2)}</td><td>${fmt(t.pkr,2)}</td><td>${fmt(t.fee,4)}</td></tr>`).join('')||'<tr><td colspan="8">ابھی کوئی ریکارڈ نہیں</td></tr>';}
 async function shareSignal(){const message=`JANJUA CRYPTO SIGNAL PRO\\n${$('pair').value.replace('USDT','/USDT')} • ${$('interval').value}\\n${$('signalStatus').textContent}\\nPrice: ${fmt(currentPrice,8)} USDT\\nFootprint: ${$('footprintJudgment').textContent}\\nیہ تکنیکی تخمینہ ہے، منافع کی ضمانت نہیں۔`;try{const canvas=await html2canvas($('topMoversCard').parentElement,{scale:2,backgroundColor:'#f2f5f8'}),blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const file=new File([blob],`JANJUA-${$('pair').value}.png`,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'JANJUA Signal',text:message});$('whatsappStatus').textContent='شیئر شیٹ کھلی؛ WhatsApp منتخب کریں۔';return;}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();$('whatsappStatus').textContent='تصویر ڈاؤن لوڈ ہوئی؛ WhatsApp میں اٹیچ کریں۔';}catch(e){window.open('https://wa.me/923021725639?text='+encodeURIComponent(message),'_blank');$('whatsappStatus').textContent='WhatsApp پیغام کھول دیا گیا۔';}}
 async function refreshAll(){await loadPairs();await loadSignal();}
-$('pairSearch').addEventListener('input',applyPairSearch);$('pair').addEventListener('change',loadSignal);$('interval').addEventListener('change',loadSignal);$('pkrRate').addEventListener('change',renderPortfolio);$('refreshBtn').addEventListener('click',refreshAll);$('tradeBtn').addEventListener('click',trade);$('whatsappBtn').addEventListener('click',shareSignal);
+$('signalQty').addEventListener('input',calculateSignalProfit);$('pairSearch').addEventListener('input',applyPairSearch);$('pair').addEventListener('change',loadSignal);$('interval').addEventListener('change',loadSignal);$('pkrRate').addEventListener('change',()=>{renderPortfolio();calculateSignalProfit();});$('refreshBtn').addEventListener('click',refreshAll);$('tradeBtn').addEventListener('click',trade);$('whatsappBtn').addEventListener('click',shareSignal);
 $('clearBtn').addEventListener('click',()=>{if(confirm('تمام BUY/SELL ریکارڈ حذف کریں؟')){ledger=[];persist();renderPortfolio();$('tradeMsg').textContent='تمام ریکارڈ حذف ہو گیا۔';}});
 refreshAll();setInterval(refreshAll,60000);
 </script></body></html>
