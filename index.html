@@ -3,57 +3,62 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>JANJUA CRYPTO SIGNAL PRO</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#edf2f7;font-family:Arial,sans-serif;font-size:13px}
-header{background:#172337;padding:13px;text-align:center;border-bottom:1px solid #34445a}
-header h2{margin:0;color:#20d69a;font-size:19px}
-header small{color:#9cacc1}
-main{display:grid;grid-template-columns:34% 66%;gap:5px;padding:5px;max-width:1100px;margin:auto}
-.panel{background:#19263a;border:1px solid #30415a;border-radius:9px;padding:7px;min-width:0}
-h3{font-size:13px;margin:5px 0 9px;color:#dce8f5}
-h4{font-size:12px;margin:9px 0 6px;color:#9eb4cc}
-input,select,button{font:inherit;border-radius:6px;padding:8px;border:1px solid #40516a;background:#101c2e;color:white;min-width:0}
-input{width:100%}
-button{cursor:pointer;background:#167c60;border:0}
-button:active{opacity:.7}
-.coin{display:flex;justify-content:space-between;align-items:center;padding:7px 5px;margin:3px 0;background:#22334a;border-radius:5px;cursor:pointer;font-size:11px}
-.coin.selected{outline:1px solid #21d69b;background:#174b46}
-.green{color:#21d69b}.red{color:#ff647d}.muted{color:#9aabc0}
+body{margin:0;background:#101827;color:#edf3fa;font-family:Arial,sans-serif;font-size:13px}
+header{text-align:center;background:#19263a;padding:14px;border-bottom:1px solid #35445a}
+header h2{color:#20d69a;margin:0;font-size:19px}
+header small{color:#a5b5c9}
+main{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;max-width:1100px;margin:auto;align-items:start}
+.panel{direction:rtl;min-width:0;background:#19263a;border:1px solid #35445a;border-radius:9px;padding:8px}
+h3{font-size:13px;margin:5px 0 9px}
+input,select,button{width:100%;min-width:0;padding:9px 6px;background:#101c2e;border:1px solid #40516a;border-radius:7px;color:white;font-size:12px}
+button{background:#168568;border:0;cursor:pointer}
+.green{color:#20d69a}
+.red{color:#ff647d}
+.yellow{color:#ffdf65}
+.muted{color:#9aabc0}
 .small{font-size:10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.box{background:#22334a;padding:8px;border-radius:6px;margin:5px 0;min-width:0}
+.box{background:#24364e;padding:9px;border-radius:7px;margin:5px 0;min-width:0}
+.coin{display:flex;justify-content:space-between;align-items:center;background:#24364e;border-radius:5px;padding:8px 5px;margin:4px 0;cursor:pointer;font-size:11px}
+.coin.selected{outline:1px solid #20d69a;background:#17483f}
 .price{font-size:22px;font-weight:bold;color:#20d69a}
-table{width:100%;border-collapse:collapse;font-size:11px}
-td,th{padding:5px 3px;text-align:center;border-bottom:1px solid #34445a}
-.buy{color:#20d69a}.sell{color:#ff647d}
-.bar{height:9px;display:flex;border-radius:9px;overflow:hidden;background:#34445a;margin:7px 0}
+.section{border-top:1px solid #35445a;margin-top:10px;padding-top:9px}
+.field label{display:block;font-size:10px;color:#aabbd0;margin:5px 0}
+.bar{height:11px;display:flex;overflow:hidden;border-radius:10px;margin:9px 0;background:#35445a}
 .bar span:first-child{background:#16b981}
-.bar span:last-child{background:#ef526e}
-.field label{display:block;color:#a9bad0;font-size:10px;margin:4px 0}
-.field input{padding:7px}
-.section{border-top:1px solid #35445a;margin-top:10px;padding-top:7px}
-.full{width:100%;margin-top:7px}
-.result{font-size:17px;font-weight:bold;text-align:center;padding:10px}
-.badge{display:inline-block;padding:5px 8px;border-radius:5px;background:#34445a}
-#status{font-size:10px;color:#a9bad0}
-footer{text-align:center;padding:15px;color:#71839b}
+.bar span:last-child{background:#ed526e}
+.result{text-align:center;font-weight:bold;padding:10px;font-size:14px}
+.datebox{background:#24364e;padding:9px;border-radius:7px;margin:6px 0}
+.datebox .row{margin:7px 0;font-size:11px;gap:4px}
+.datebox .row span{flex:1}
+.datebox .row b{flex:1;text-align:left;direction:ltr;overflow-wrap:anywhere}
+.open-highlight{background:#594817!important;border:1px solid #e9bd38;border-radius:6px;padding:9px!important;color:#ffdf65!important}
+.open-highlight b,.open-highlight span{color:#ffdf65!important}
+.close-highlight{background:#54232f!important;border:1px solid #ed536d;border-radius:6px;padding:9px!important;color:#ff8294!important}
+.close-highlight b,.close-highlight span{color:#ff8294!important}
+.full{margin-top:7px}
+footer{text-align:center;padding:15px;color:#8496ad}
 @media(max-width:600px){
- main{grid-template-columns:34% 66%;gap:3px;padding:3px}
- .panel{padding:5px}
- .coin{font-size:10px;padding:7px 3px}
+ main{gap:4px;padding:4px}
+ .panel{padding:6px}
  h3{font-size:12px}
+ .coin{font-size:10px;padding:7px 3px}
  .price{font-size:17px}
- input,select{padding:7px 4px;font-size:11px}
- td,th{font-size:10px;padding:5px 1px}
+ input,select{font-size:10px;padding:8px 4px}
+ .datebox{padding:6px}
+ .datebox .row{font-size:10px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -63,88 +68,220 @@ footer{text-align:center;padding:15px;color:#71839b}
 
 <main>
 
-<!-- LEFT PARTITION -->
+<!-- LEFT SIDE -->
+
 <section class="panel">
-<h3>اوپر جانے والی کرنسیاں</h3>
+
+<h3>آج اوپر جانے والی کرنسیاں</h3>
 <div class="small muted">گزشتہ 6 گھنٹے | TOP 8</div>
-<div id="gainers"></div>
+<div id="gainers"><div class="muted">ڈیٹا لوڈ ہو رہا ہے...</div></div>
 
 <div class="section">
-<h3>نیچے جانے والی کرنسیاں</h3>
+<h3>آج نیچے جانے والی کرنسیاں</h3>
 <div class="small muted">گزشتہ 6 گھنٹے | TOP 8</div>
-<div id="losers"></div>
+<div id="losers"><div class="muted">ڈیٹا لوڈ ہو رہا ہے...</div></div>
 </div>
-<div class="section small muted">
-اپڈیٹ: ہر 60 سیکنڈ
-<br>
-<span id="lastUpdate">ڈیٹا لوڈ ہو رہا ہے...</span>
+
+<div class="section">
+<h3>ٹریڈنگ پوائنٹس</h3>
+<div class="grid2">
+<div class="field">
+<label>Entry Point</label>
+<input id="entry" type="number" placeholder="Entry Price">
 </div>
+<div class="field">
+<label>Stop Entry</label>
+<input id="stopEntry" type="number" placeholder="Stop Entry">
+</div>
+<div class="field">
+<label>Stop Loss</label>
+<input id="stopLoss" type="number" placeholder="Stop Loss">
+</div>
+<div class="field">
+<label>Take Profit</label>
+<input id="takeProfit" type="number" placeholder="Take Profit">
+</div>
+<div class="field">
+<label>Sell Point</label>
+<input id="sellPoint" type="number" placeholder="Sell Price">
+</div>
+</div>
+<button class="full" onclick="makeLevels()">موجودہ قیمت سے پوائنٹس بنائیں</button>
+<div class="small muted">یہ ابتدائی تجویز کردہ پوائنٹس ہیں، خودکار ٹریڈ نہیں۔</div>
+</div>
+
+<!-- DAILY HISTORY -->
+
+<div class="section">
+<h3>گزشتہ 24 گھنٹے اور آج کی مارکیٹ</h3>
+
+<div class="datebox">
+<b>گزشتہ مکمل دن</b>
+<div class="row"><span>تاریخ</span><b id="prevDate">--</b></div>
+
+<div class="row open-highlight">
+<span>اوپن ٹائم UTC</span><b id="prevOpenUTC">--</b>
+</div>
+<div class="row open-highlight">
+<span>اوپن ٹائم PKT</span><b id="prevOpenPKT">--</b>
+</div>
+<div class="row open-highlight">
+<span>اوپن قیمت</span><b id="prevOpen">--</b>
+</div>
+
+<div class="row close-highlight">
+<span>کلوز ٹائم UTC</span><b id="prevCloseUTC">--</b>
+</div>
+<div class="row close-highlight">
+<span>کلوز ٹائم PKT</span><b id="prevClosePKT">--</b>
+</div>
+<div class="row close-highlight">
+<span>کلوز قیمت</span><b id="prevClose">--</b>
+</div>
+</div>
+
+<div class="datebox">
+<b>آج کا دن</b>
+<div class="row"><span>تاریخ</span><b id="todayDate">--</b></div>
+
+<div class="row open-highlight">
+<span>اوپن ٹائم UTC</span><b id="todayOpenUTC">--</b>
+</div>
+<div class="row open-highlight">
+<span>اوپن ٹائم PKT</span><b id="todayOpenPKT">--</b>
+</div>
+<div class="row open-highlight">
+<span>اوپن قیمت</span><b id="todayOpen">--</b>
+</div>
+
+<div class="row"><span>موجودہ قیمت</span><b id="todayCurrent">--</b></div>
+<div class="row"><span>آج کا High</span><b id="todayHigh">--</b></div>
+<div class="row"><span>آج کا Low</span><b id="todayLow">--</b></div>
+
+<div class="row close-highlight">
+<span>کلوز ٹائم UTC</span><b id="todayCloseUTC">--</b>
+</div>
+<div class="row close-highlight">
+<span>کلوز ٹائم PKT</span><b id="todayClosePKT">--</b>
+</div>
+<div class="row close-highlight">
+<span>اصل کلوز قیمت</span><b id="todayClose">دن مکمل ہونے پر</b>
+</div>
+</div>
+</div>
+
+<!-- MANUAL CALCULATOR -->
+
+<div class="section">
+<h3>مینوئل خرید و فروخت کیلکولیٹر</h3>
+<div class="grid2">
+
+<div class="field">
+<label>خریدے گئے کوائن کی مقدار</label>
+<input id="quantity" type="number" placeholder="Quantity">
+</div>
+
+<div class="field">
+<label>خریداری قیمت USDT</label>
+<input id="buyPrice" type="number" placeholder="Buy Price">
+</div>
+
+<div class="field">
+<label>فروخت قیمت USDT</label>
+<input id="sellPrice" type="number" placeholder="Sell Price">
+</div>
+
+<div class="field">
+<label>USDT پاکستانی ریٹ</label>
+<input id="usdtRate" type="number" value="280">
+</div>
+
+<div class="field">
+<label>Buy Commission %</label>
+<input id="buyFee" type="number" value="0.1" step="0.01">
+</div>
+
+<div class="field">
+<label>Sell Commission %</label>
+<input id="sellFee" type="number" value="0.1" step="0.01">
+</div>
+
+</div>
+
+<button class="full" onclick="calculate()">پاکستانی روپے میں حساب کریں</button>
+
+<div class="box">
+<div class="row"><span>خریداری رقم</span><b id="buyTotal">--</b></div>
+<div class="row"><span>خریداری کمیشن</span><b id="buyCommission">--</b></div>
+<div class="row"><span>فروخت رقم</span><b id="sellTotal">--</b></div>
+<div class="row"><span>فروخت کمیشن</span><b id="sellCommission">--</b></div>
+<div class="row"><span>خالص نتیجہ USDT</span><b id="netResult">--</b></div>
+</div>
+
+<div class="result" id="finalPKR">آخری رقم: -- PKR</div>
+</div>
+
 </section>
 
-<!-- RIGHT PARTITION -->
+<!-- RIGHT SIDE -->
+
 <section class="panel">
 
 <h3>کرنسی منتخب کریں</h3>
-<input id="search" placeholder="کرنسی تلاش کریں مثلاً BTC, ETH, SOL">
 
-<select id="pairSelect" style="width:100%;margin-top:5px">
+<input id="search" placeholder="کرنسی تلاش کریں BTC, ETH, SOL">
+
+<select id="pairSelect" style="margin-top:6px">
 <option value="BTCUSDT">BTC/USDT</option>
 </select>
 
 <div class="box">
 <div class="row">
 <b id="coinName">BTC/USDT</b>
-<span id="change24" class="green">--</span>
+<b id="change24" class="green">--</b>
 </div>
 <div class="price" id="currentPrice">--</div>
 <div class="muted small">موجودہ قیمت USDT</div>
-<div class="row" style="margin-top:8px">
-<span class="muted">پاکستانی قیمت</span>
+<div class="row" style="margin-top:9px">
+<span>پاکستانی قیمت</span>
 <b id="pkrPrice">-- PKR</b>
 </div>
 </div>
 
-<!-- ORDER BOOK -->
+<!-- PRESSURE ONLY - NO ORDER BOOK -->
+
 <div class="section">
-<h3>مارکیٹ آرڈر بک</h3>
-<div class="grid2">
-<div class="green">BUY خریدار</div>
-<div class="red">SELL فروخت کنندہ</div>
-</div>
-<div class="grid2">
-<div>
-<table>
-<thead><tr><th>قیمت</th><th>مقدار</th></tr></thead>
-<tbody id="buyBook"></tbody>
-</table>
-</div>
-<div>
-<table>
-<thead><tr><th>قیمت</th><th>مقدار</th></tr></thead>
-<tbody id="sellBook"></tbody>
-</table>
-</div>
+<h3>مارکیٹ کا BUY / SELL دباؤ</h3>
+
+<div class="row">
+<b class="green">BUY خریدار</b>
+<b class="red">SELL فروخت کنندہ</b>
 </div>
 
-<div class="box">
-<div class="row">
-<b>BUY / SELL دباؤ</b>
-<b id="pressureText">--</b>
-</div>
 <div class="bar">
 <span id="buyBar" style="width:50%"></span>
 <span id="sellBar" style="width:50%"></span>
 </div>
+
 <div class="row small">
-<span id="buyPercent" class="green">BUY --%</span>
-<span id="sellPercent" class="red">SELL --%</span>
+<b class="green" id="buyPercent">BUY --%</b>
+<b class="red" id="sellPercent">SELL --%</b>
 </div>
+
+<div class="box">
+<div class="row">
+<span>مارکیٹ کا دباؤ</span>
+<b id="pressureText">--</b>
+</div>
+<div class="small muted" id="pressureInfo">حالیہ ٹریڈز کی بنیاد پر دباؤ</div>
 </div>
 </div>
 
 <!-- FOOTPRINT -->
+
 <div class="section">
 <h3>مارکیٹ فوٹ پرنٹ</h3>
+
 <div class="grid3">
 <div class="box">
 <div class="muted small">آج</div>
@@ -159,119 +296,37 @@ footer{text-align:center;padding:15px;color:#71839b}
 <b id="fp6">--</b>
 </div>
 </div>
+
 <div class="box">
 <div class="row">
-<span>خریداروں کا والیوم</span>
-<b class="green" id="fpBuy">--</b>
+<b>خریداروں اور فروخت کنندگان کا رجحان</b>
+<span class="small muted">فیصد</span>
 </div>
-<div class="row">
-<span>فروخت کنندگان کا والیوم</span>
-<b class="red" id="fpSell">--</b>
+<div class="bar">
+<span id="fpBuyBar" style="width:50%"></span>
+<span id="fpSellBar" style="width:50%"></span>
 </div>
-<div class="small muted" id="fpNote">Binance Spot trade volume analysis</div>
+<div class="row small">
+<span class="green" id="fpBuyPercent">BUY --%</span>
+<span class="red" id="fpSellPercent">SELL --%</span>
 </div>
-</div>
-
-<!-- TRADE LEVELS -->
-<div class="section">
-<h3>ٹریڈنگ پوائنٹس</h3>
-<div class="grid2">
-<div class="field">
-<label>Entry Point</label>
-<input type="number" id="entry" placeholder="خریداری قیمت">
-</div>
-<div class="field">
-<label>Stop Entry</label>
-<input type="number" id="stopEntry" placeholder="متبادل انٹری">
-</div>
-<div class="field">
-<label>Stop Loss</label>
-<input type="number" id="stopLoss" placeholder="نقصان روکنے کی قیمت">
-</div>
-<div class="field">
-<label>Take Profit</label>
-<input type="number" id="takeProfit" placeholder="منافع کا ہدف">
-</div>
-<div class="field">
-<label>Sell Point</label>
-<input type="number" id="sellPoint" placeholder="فروخت کی قیمت">
-</div>
-</div>
-<button class="full" onclick="makeLevels()">موجودہ قیمت سے پوائنٹس بنائیں</button>
-<div class="small muted" id="levelNote">پوائنٹس خودکار طور پر صرف ابتدائی تجویز ہوں گے۔</div>
-</div>
-
-<!-- DAILY TIMING -->
-<div class="section">
-<h3>گزشتہ 24 گھنٹے اور آج کی مارکیٹ</h3>
-<div class="box">
-<b>گزشتہ مکمل دن</b>
-<div class="row small"><span>اوپن (UTC)</span><b id="prevOpenUTC">--</b></div>
-<div class="row small"><span>اوپن (PKT)</span><b id="prevOpenPKT">--</b></div>
-<div class="row small"><span>اوپن قیمت</span><b id="prevOpen">--</b></div>
-<div class="row small"><span>کلوز (UTC)</span><b id="prevCloseUTC">--</b></div>
-<div class="row small"><span>کلوز (PKT)</span><b id="prevClosePKT">--</b></div>
-<div class="row small"><span>کلوز قیمت</span><b id="prevClose">--</b></div>
-</div>
-<div class="box">
-<b>آج کا دن</b>
-<div class="row small"><span>اوپن (UTC)</span><b id="todayOpenUTC">--</b></div>
-<div class="row small"><span>اوپن (PKT)</span><b id="todayOpenPKT">--</b></div>
-<div class="row small"><span>اوپن قیمت</span><b id="todayOpen">--</b></div>
-<div class="row small"><span>موجودہ قیمت</span><b id="todayCurrent">--</b></div>
-<div class="row small"><span>آج کا High</span><b id="todayHigh">--</b></div>
-<div class="row small"><span>آج کا Low</span><b id="todayLow">--</b></div>
-<div class="row small"><span>کلوز کا مقررہ وقت PKT</span><b>اگلی صبح 04:59</b></div>
-<div class="row small"><span>کلوز کا مقررہ وقت UTC</span><b>23:59</b></div>
-<div class="row small"><span>حتمی کلوز قیمت</span><b id="todayClose">دن مکمل ہونے پر</b></div>
 </div>
 </div>
 
-<!-- MANUAL CALCULATOR -->
-<div class="section">
-<h3>مینوئل خرید و فروخت کیلکولیٹر</h3>
-<div class="grid2">
-<div class="field">
-<label>خریدے گئے کوائن کی مقدار</label>
-<input id="quantity" type="number" placeholder="مثلاً 0.01">
-</div>
-<div class="field">
-<label>خریداری کی قیمت USDT</label>
-<input id="buyPrice" type="number" placeholder="Buy Price">
-</div>
-<div class="field">
-<label>فروخت کی قیمت USDT</label>
-<input id="sellPrice" type="number" placeholder="Sell Price">
-</div>
-<div class="field">
-<label>USDT کا PKR ریٹ</label>
-<input id="usdtRate" type="number" value="280">
-</div>
-<div class="field">
-<label>خریداری کمیشن %</label>
-<input id="buyFee" type="number" value="0.1" step="0.01">
-</div>
-<div class="field">
-<label>فروخت کمیشن %</label>
-<input id="sellFee" type="number" value="0.1" step="0.01">
-</div>
-</div>
-<button class="full" onclick="calculate()">پاکستانی روپے میں حساب کریں</button>
-<div class="box">
-<div class="row"><span>خریداری کی رقم</span><b id="buyTotal">--</b></div>
-<div class="row"><span>خریداری کمیشن</span><b id="buyCommission">--</b></div>
-<div class="row"><span>فروخت کی رقم</span><b id="sellTotal">--</b></div>
-<div class="row"><span>فروخت کمیشن</span><b id="sellCommission">--</b></div>
-<div class="row"><span>کل اخراجات سمیت نتیجہ</span><b id="netResult">--</b></div>
-</div>
-<div class="result" id="finalPKR">آخری رقم: -- PKR</div>
-</div>
+<!-- FINAL DECISION -->
 
-<!-- FINAL SIGNAL -->
 <div class="section">
 <h3>مارکیٹ کا آخری فیصلہ</h3>
-<div class="box result" id="decision">ڈیٹا کا انتظار ہے</div>
+<div class="box result muted" id="decision">ڈیٹا کا انتظار ہے</div>
 <div class="small muted" id="decisionReason"></div>
+</div>
+
+<div class="section">
+<div class="row small">
+<span>خودکار اپڈیٹ</span>
+<b class="green">ہر 60 سیکنڈ</b>
+</div>
+<div class="small muted" id="lastUpdate">ڈیٹا لوڈ ہو رہا ہے...</div>
 </div>
 
 </section>
@@ -279,222 +334,333 @@ footer{text-align:center;padding:15px;color:#71839b}
 
 <footer>
 JANJUA CRYPTO SIGNAL PRO<br>
-Binance Public Spot Data | Auto Refresh 60 Seconds
+BINANCE SPOT PUBLIC DATA
 </footer>
 
 <script>
 const API="https://api.binance.com";
 const API2="https://data-api.binance.vision";
 const $=id=>document.getElementById(id);
+
 let symbols=[];
 let selected="BTCUSDT";
 let busy=false;
-let usdtRate=280;
+let refreshTimer=null;
+let lastTicker=null;
 
-function fmt(n,d=4){
+function fmt(n,d=6){
  if(!Number.isFinite(Number(n)))return "--";
  return Number(n).toLocaleString("en-US",{maximumFractionDigits:d});
 }
-function timeText(t,tz){
+
+function datePKT(t){
  return new Intl.DateTimeFormat("en-GB",{
- timeZone:tz,day:"2-digit",month:"2-digit",
- hour:"2-digit",minute:"2-digit",hour12:false
+  timeZone:"Asia/Karachi",
+  day:"2-digit",month:"2-digit",year:"numeric"
  }).format(new Date(t));
 }
+
+function timeUTC(t){
+ return new Intl.DateTimeFormat("en-GB",{
+  timeZone:"UTC",hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hour12:false
+ }).format(new Date(t));
+}
+
+function timePKT(t){
+ return new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hour12:false
+ }).format(new Date(t));
+}
+
+function dateFull(t){
+ return new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Karachi",day:"2-digit",month:"2-digit",year:"numeric"
+ }).format(new Date(t));
+}
+
 async function api(path){
- let last;
+ let lastError;
  for(const base of [API,API2]){
   try{
    const r=await fetch(base+path);
    if(!r.ok)throw Error("HTTP "+r.status);
    return await r.json();
-  }catch(e){last=e}
+  }catch(e){lastError=e}
  }
- throw last||Error("API unavailable");
+ throw lastError||Error("API unavailable");
 }
+
+async function loadSymbols(){
+ try{
+  const data=await api("/api/v3/exchangeInfo");
+  symbols=data.symbols.filter(s=>
+   s.status==="TRADING" &&
+   s.quoteAsset==="USDT" &&
+   s.isSpotTradingAllowed!==false &&
+   !["USDC","FDUSD","TUSD","USDP","DAI","USDE","BUSD"].includes(s.baseAsset)
+  ).map(s=>s.symbol);
+
+  updateSelect();
+ }catch(e){
+  $("lastUpdate").textContent="کرنسی لسٹ لوڈ نہیں ہوئی";
+ }
+}
+
+function updateSelect(){
+ const q=$("search").value.trim().toUpperCase();
+ const list=symbols.filter(s=>s.includes(q)).slice(0,150);
+ $("pairSelect").innerHTML=list.map(s=>
+  `<option value="${s}">${s.replace("USDT","/USDT")}</option>`
+ ).join("");
+
+ if(list.includes(selected))$("pairSelect").value=selected;
+}
+
 function selectCoin(s){
+ if(!symbols.includes(s))return;
  selected=s;
  $("pairSelect").value=s;
  $("coinName").textContent=s.replace("USDT","/USDT");
+
  document.querySelectorAll(".coin").forEach(e=>{
   e.classList.toggle("selected",e.dataset.symbol===s);
  });
+
  refreshSelected();
 }
-async function loadSymbols(){
- try{
-  const x=await api("/api/v3/exchangeInfo");
-  symbols=x.symbols.filter(s=>
-   s.status==="TRADING"&&s.quoteAsset==="USDT"&&
-   s.isSpotTradingAllowed!==false&&
-   !["USDC","FDUSD","TUSD","USDP","DAI","USDE","BUSD"].includes(s.baseAsset)
-  ).map(s=>s.symbol);
-  updateSelect();
- }catch(e){$("lastUpdate").textContent="کرنسی لسٹ لوڈ نہیں ہوئی"}
-}
-function updateSelect(){
- const q=$("search").value.trim().toUpperCase();
- const filtered=symbols.filter(s=>s.includes(q));
- const list=filtered.slice(0,150);
- $("pairSelect").innerHTML=list.map(s=>
- `<option value="${s}">${s.replace("USDT","/USDT")}</option>`
- ).join("");
- if(list.includes(selected))$("pairSelect").value=selected;
- else if(!symbols.includes(selected)&&list.length)selectCoin(list[0]);
-}
+
 $("search").addEventListener("input",updateSelect);
 $("pairSelect").addEventListener("change",e=>selectCoin(e.target.value));
 
+/* SIX HOUR TOP 8 LIST */
+
 async function loadMovers(){
  try{
-  const all=await api("/api/v3/ticker/24hr");
-  const valid=all.filter(x=>symbols.includes(x.symbol));
-  const rows=await Promise.all(valid.map(async x=>{
+  const tickers=await api("/api/v3/ticker/24hr");
+
+  const candidates=tickers
+   .filter(x=>symbols.includes(x.symbol))
+   .sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume))
+   .slice(0,100);
+
+  const results=await Promise.all(candidates.map(async x=>{
    try{
     const k=await api("/api/v3/klines?symbol="+x.symbol+"&interval=1h&limit=7");
-    if(!k.length)return null;
-    const first=Number(k[0][1]);
-    const now=Number(x.lastPrice);
-    return {symbol:x.symbol,change:(now/first-1)*100};
+    if(k.length<7)return null;
+
+    const start=Number(k[0][1]);
+    const current=Number(x.lastPrice);
+
+    return {
+     symbol:x.symbol,
+     change:(current/start-1)*100
+    };
    }catch(e){return null}
   }));
-  const good=rows.filter(Boolean);
+
+  const good=results.filter(Boolean);
   good.sort((a,b)=>b.change-a.change);
+
   renderList("gainers",good.filter(x=>x.change>0).slice(0,8));
   renderList("losers",good.filter(x=>x.change<0).sort((a,b)=>a.change-b.change).slice(0,8));
- }catch(e){$("lastUpdate").textContent="Top 8 ڈیٹا دستیاب نہیں"}
+
+ }catch(e){
+  $("lastUpdate").textContent="کرنسی لسٹ اپڈیٹ نہیں ہوئی";
+ }
 }
+
 function renderList(id,arr){
  $(id).innerHTML=arr.map(x=>
- `<div class="coin ${x.symbol===selected?"selected":""}" data-symbol="${x.symbol}" onclick="selectCoin('${x.symbol}')">
+ `<div class="coin ${x.symbol===selected?"selected":""}"
+ data-symbol="${x.symbol}"
+ onclick="selectCoin('${x.symbol}')">
  <b>${x.symbol.replace("USDT","")}</b>
- <span class="${x.change>=0?"green":"red"}">${x.change>=0?"+":""}${x.change.toFixed(2)}%</span>
+ <span class="${x.change>=0?"green":"red"}">
+ ${x.change>=0?"+":""}${x.change.toFixed(2)}%
+ </span>
  </div>`
  ).join("")||'<div class="muted small">ڈیٹا دستیاب نہیں</div>';
 }
-async function refreshSelected(){
- if(busy)return;
- busy=true;
- try{
-  const s=selected;
-  const [ticker,book,klines,day3,day6]=await Promise.all([
-   api("/api/v3/ticker/24hr?symbol="+s),
-   api("/api/v3/depth?symbol="+s+"&limit=20"),
-   api("/api/v3/klines?symbol="+s+"&interval=1d&timeZone=5:00&limit=2"),
-   api("/api/v3/klines?symbol="+s+"&interval=1d&timeZone=5:00&limit=4"),
-   api("/api/v3/klines?symbol="+s+"&interval=1d&timeZone=5:00&limit=7")
-  ]);
-  if(s!==selected)return;
-  const price=Number(ticker.lastPrice);
-  const change=Number(ticker.priceChangePercent);
-  $("currentPrice").textContent=fmt(price,8);
-  $("change24").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
-  $("change24").className=change>=0?"green":"red";
-  $("pkrPrice").textContent=fmt(price*usdtRate,2)+" PKR";
-  $("todayCurrent").textContent=fmt(price,8);
 
-  renderBook(book);
-  renderFootprint(day3,day6);
-  renderDaily(klines,ticker);
-  makeDecision(book,change);
- }catch(e){
-  $("lastUpdate").textContent="منتخب کرنسی کا ڈیٹا لوڈ نہیں ہوا";
- }finally{busy=false}
-}
-function renderBook(b){
- const buys=b.bids.slice(0,8);
- const sells=b.asks.slice(0,8);
- $("buyBook").innerHTML=buys.map(x=>
- `<tr><td class="buy">${fmt(x[0],8)}</td><td>${fmt(x[1],5)}</td></tr>`).join("");
- $("sellBook").innerHTML=sells.map(x=>
- `<tr><td class="sell">${fmt(x[0],8)}</td><td>${fmt(x[1],5)}</td></tr>`).join("");
+/* BUY SELL PRESSURE USING RECENT TRADES */
 
- const bv=buys.reduce((a,x)=>a+Number(x[1]),0);
- const sv=sells.reduce((a,x)=>a+Number(x[1]),0);
- const total=bv+sv;
- const bp=total?bv/total*100:50;
+function calculatePressure(trades){
+ let buy=0,sell=0;
+
+ trades.forEach(t=>{
+  const value=Number(t.p)*Number(t.q);
+  if(t.m===false)buy+=value;
+  else sell+=value;
+ });
+
+ const total=buy+sell;
+ const bp=total?buy/total*100:50;
  const sp=100-bp;
+
  $("buyBar").style.width=bp+"%";
  $("sellBar").style.width=sp+"%";
  $("buyPercent").textContent="BUY "+bp.toFixed(1)+"%";
  $("sellPercent").textContent="SELL "+sp.toFixed(1)+"%";
- $("pressureText").textContent=bp>sp?"BUY دباؤ زیادہ":"SELL دباؤ زیادہ";
+
+ $("pressureText").textContent=bp>sp?"خریدار زیادہ ہیں":"فروخت کنندگان زیادہ ہیں";
  $("pressureText").className=bp>sp?"green":"red";
+ $("pressureInfo").textContent="حالیہ 1000 ٹریڈز کا BUY/SELL والیوم";
+ return {bp,sp};
 }
-function footprint(k){
+
+/* FOOTPRINT */
+
+function footprint(klines){
  let buy=0,sell=0;
- k.forEach(c=>{
-  const volume=Number(c[5]);
-  const takerBuy=Number(c[9]);
+
+ klines.forEach(k=>{
+  const total=Number(k[5]);
+  const takerBuy=Number(k[9]);
   buy+=takerBuy;
-  sell+=Math.max(0,volume-takerBuy);
+  sell+=Math.max(0,total-takerBuy);
  });
+
  const total=buy+sell;
- return {buy,sell,bp:total?buy/total*100:50};
+ return {bp:total?buy/total*100:50,sp:total?sell/total*100:50};
 }
-function renderFootprint(k3,k6){
- const a=footprint([k3[k3.length-1]]);
- const b=footprint(k3.slice(-3));
- const c=footprint(k6.slice(-6));
- $("fpToday").textContent=a.bp.toFixed(1)+"% BUY";
- $("fp3").textContent=b.bp.toFixed(1)+"% BUY";
- $("fp6").textContent=c.bp.toFixed(1)+"% BUY";
- $("fpBuy").textContent=fmt(c.buy,3);
- $("fpSell").textContent=fmt(c.sell,3);
- $("fpNote").textContent="Taker Buy مقابل Taker Sell والیوم؛ آرڈر بک سے الگ تاریخی پیمائش۔";
+
+function renderFootprint(k){
+ const today=footprint([k[k.length-1]]);
+ const three=footprint(k.slice(-3));
+ const six=footprint(k.slice(-6));
+
+ $("fpToday").textContent=today.bp.toFixed(1)+"% BUY";
+ $("fp3").textContent=three.bp.toFixed(1)+"% BUY";
+ $("fp6").textContent=six.bp.toFixed(1)+"% BUY";
+
+ $("fpBuyPercent").textContent="BUY "+six.bp.toFixed(1)+"%";
+ $("fpSellPercent").textContent="SELL "+six.sp.toFixed(1)+"%";
+
+ $("fpBuyBar").style.width=six.bp+"%";
+ $("fpSellBar").style.width=six.sp+"%";
 }
-function renderDaily(k,t){
+
+/* DAILY OPEN AND CLOSE */
+
+function renderDaily(k,ticker){
  const prev=k.length>1?k[k.length-2]:null;
  const today=k[k.length-1];
+
  if(prev){
-  $("prevOpenUTC").textContent=timeText(prev[0],"UTC");
-  $("prevOpenPKT").textContent=timeText(prev[0],"Asia/Karachi");
-  $("prevOpen").textContent=fmt(prev[1],8);
-  $("prevCloseUTC").textContent=timeText(prev[6],"UTC");
-  $("prevClosePKT").textContent=timeText(prev[6],"Asia/Karachi");
-  $("prevClose").textContent=fmt(prev[4],8);
+  $("prevDate").textContent=dateFull(prev[0]);
+
+  $("prevOpenUTC").textContent=timeUTC(prev[0]);
+  $("prevOpenPKT").textContent=timePKT(prev[0]);
+  $("prevOpen").textContent=fmt(prev[1]);
+
+  $("prevCloseUTC").textContent=timeUTC(prev[6]);
+  $("prevClosePKT").textContent=timePKT(prev[6]);
+  $("prevClose").textContent=fmt(prev[4]);
  }
+
  if(today){
-  $("todayOpenUTC").textContent=timeText(today[0],"UTC");
-  $("todayOpenPKT").textContent=timeText(today[0],"Asia/Karachi");
-  $("todayOpen").textContent=fmt(today[1],8);
-  $("todayHigh").textContent=fmt(today[2],8);
-  $("todayLow").textContent=fmt(today[3],8);
-  const closed=Date.now()>Number(today[6]);
-  $("todayClose").textContent=closed?fmt(today[4],8):"کینڈل مکمل ہونے پر";
+  $("todayDate").textContent=dateFull(today[0]);
+
+  $("todayOpenUTC").textContent=timeUTC(today[0]);
+  $("todayOpenPKT").textContent=timePKT(today[0]);
+  $("todayOpen").textContent=fmt(today[1]);
+
+  $("todayCurrent").textContent=fmt(ticker.lastPrice);
+  $("todayHigh").textContent=fmt(today[2]);
+  $("todayLow").textContent=fmt(today[3]);
+
+  $("todayCloseUTC").textContent=timeUTC(today[6]);
+  $("todayClosePKT").textContent=timePKT(today[6]);
+
+  if(Date.now()>Number(today[6])){
+   $("todayClose").textContent=fmt(today[4]);
+  }else{
+   $("todayClose").textContent="دن مکمل ہونے پر";
+  }
  }
 }
-function makeDecision(book,change){
- const buys=book.bids.slice(0,10).reduce((a,x)=>a+Number(x[1]),0);
- const sells=book.asks.slice(0,10).reduce((a,x)=>a+Number(x[1]),0);
- const p=buys/(buys+sells||1)*100;
+
+/* DECISION */
+
+function makeDecision(pressure,change){
  let msg,reason,cls;
- if(p>=60&&change>0){
-  msg="خریدنے کا وقت مناسب ہو سکتا ہے، خریداری پر غور کریں";
+
+ if(pressure.bp>=60&&change>0){
+  msg="خریدنے کا وقت مناسب ہو سکتا ہے، خرید لیں";
   reason="خریداروں کا دباؤ زیادہ اور 24 گھنٹے کا رجحان مثبت ہے۔";
   cls="green";
- }else if(p<=40&&change<0){
+ }else if(pressure.sp>=60&&change<0){
   msg="فروخت کا دباؤ زیادہ ہے، فروخت پر غور کریں";
   reason="فروخت کنندگان کا دباؤ زیادہ اور 24 گھنٹے کا رجحان منفی ہے۔";
   cls="red";
  }else{
   msg="ابھی انتظار کریں";
-  reason="خرید و فروخت کے اشارے واضح طور پر ایک سمت میں نہیں ہیں۔";
+  reason="خرید و فروخت کے اشارے واضح نہیں ہیں۔";
   cls="muted";
  }
+
  $("decision").textContent=msg;
- $("decision").className="result "+cls;
+ $("decision").className="box result "+cls;
  $("decisionReason").textContent=reason+" یہ خودکار اشارہ ہے، منافع کی ضمانت نہیں۔";
 }
+
+/* SELECTED COIN DATA */
+
+async function refreshSelected(){
+ if(busy)return;
+ busy=true;
+ const s=selected;
+
+ try{
+  const [ticker,trades,daily]=await Promise.all([
+   api("/api/v3/ticker/24hr?symbol="+s),
+   api("/api/v3/aggTrades?symbol="+s+"&limit=1000"),
+   api("/api/v3/klines?symbol="+s+"&interval=1d&timeZone=5:00&limit=7")
+  ]);
+
+  if(s!==selected)return;
+
+  const price=Number(ticker.lastPrice);
+  const change=Number(ticker.priceChangePercent);
+
+  $("currentPrice").textContent=fmt(price,8);
+  $("change24").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
+  $("change24").className=change>=0?"green":"red";
+
+  const rate=Number($("usdtRate").value)||280;
+  $("pkrPrice").textContent=fmt(price*rate,2)+" PKR";
+
+  const pressure=calculatePressure(trades);
+  renderFootprint(daily);
+  renderDaily(daily,ticker);
+  makeDecision(pressure,change);
+
+  $("lastUpdate").textContent="آخری اپڈیٹ: "+new Date().toLocaleTimeString("en-PK");
+
+ }catch(e){
+  $("lastUpdate").textContent="منتخب کرنسی کا ڈیٹا لوڈ نہیں ہوا";
+ }finally{
+  busy=false;
+ }
+}
+
+/* TRADING POINTS */
+
 function makeLevels(){
- const p=Number($("currentPrice").textContent.replace(/,/g,""));
- if(!p||!Number.isFinite(p))return;
+ const p=Number(lastTicker?.lastPrice);
+ if(!p)return;
+
  $("entry").value=p.toFixed(8);
  $("stopEntry").value=(p*0.995).toFixed(8);
  $("stopLoss").value=(p*0.98).toFixed(8);
  $("takeProfit").value=(p*1.03).toFixed(8);
  $("sellPoint").value=(p*1.03).toFixed(8);
 }
+
+/* CALCULATOR */
+
 function calculate(){
  const q=Number($("quantity").value);
  const bp=Number($("buyPrice").value);
@@ -502,37 +668,57 @@ function calculate(){
  const rate=Number($("usdtRate").value);
  const bf=Number($("buyFee").value)/100;
  const sf=Number($("sellFee").value)/100;
+
  if(!q||!bp||!sp||!rate||bf<0||sf<0){
-  alert("تمام ضروری معلومات درست درج کریں");return;
+  alert("تمام ضروری معلومات درست درج کریں");
+  return;
  }
+
  const buy=q*bp;
  const buyC=buy*bf;
  const sell=q*sp;
  const sellC=sell*sf;
+
  const net=sell-sellC-buy-buyC;
- const netPKR=net*rate;
- $("buyTotal").textContent=fmt(buy,4)+" USDT";
- $("buyCommission").textContent=fmt(buyC,4)+" USDT";
- $("sellTotal").textContent=fmt(sell,4)+" USDT";
- $("sellCommission").textContent=fmt(sellC,4)+" USDT";
- $("netResult").textContent=fmt(net,4)+" USDT";
- $("finalPKR").textContent=(netPKR>=0?"خالص منافع: ":"خالص نقصان: ")+fmt(Math.abs(netPKR),2)+" PKR";
- $("finalPKR").className="result "+(netPKR>=0?"green":"red");
+ const pkr=net*rate;
+
+ $("buyTotal").textContent=fmt(buy,6)+" USDT";
+ $("buyCommission").textContent=fmt(buyC,6)+" USDT";
+ $("sellTotal").textContent=fmt(sell,6)+" USDT";
+ $("sellCommission").textContent=fmt(sellC,6)+" USDT";
+ $("netResult").textContent=fmt(net,6)+" USDT";
+
+ $("finalPKR").textContent=
+ (pkr>=0?"خالص منافع: ":"خالص نقصان: ")+fmt(Math.abs(pkr),2)+" PKR";
+
+ $("finalPKR").className="result "+(pkr>=0?"green":"red");
 }
+
+/* INITIALIZATION */
+
 async function start(){
  await loadSymbols();
- if(!symbols.includes(selected)&&symbols.length)selected=symbols[0];
+
+ if(symbols.includes("BTCUSDT")){
+  selected="BTCUSDT";
+ }
+
+ updateSelect();
  $("pairSelect").value=selected;
+
  await loadMovers();
  await refreshSelected();
- $("lastUpdate").textContent="آخری اپڈیٹ: "+new Date().toLocaleTimeString("en-PK");
 }
-start();
-setInterval(async()=>{
+
+async function autoRefresh(){
  await loadMovers();
  await refreshSelected();
- $("lastUpdate").textContent="آخری اپڈیٹ: "+new Date().toLocaleTimeString("en-PK");
-},60000);
+}
+
+start();
+
+setInterval(autoRefresh,60000);
+
 </script>
 </body>
 </html>
